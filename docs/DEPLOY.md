@@ -45,6 +45,17 @@ $vb = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 & $vb startvm FileLab-Ubuntu-2404 --type headless
 ```
 
+Нюанс subiquity 24.04: без `autoinstall` в командной строке ядра установщик
+показывает вопрос «Continue with autoinstall? (yes|no)» и ждёт ответа.
+Фактически ответ отправлен сканкодами консоли VirtualBox (yes + Enter):
+
+```powershell
+& $vb controlvm FileLab-Ubuntu-2404 keyboardputscancode 15 95 12 92 1f 9f 1c 9c
+```
+
+(альтернатива для воспроизведения — добавить `autoinstall` в параметры загрузки
+ISO вручную). После ответа установка идёт полностью автоматически.
+
 Пробросы слушают **только 127.0.0.1 хоста**: `127.0.0.1:2222 → VM:22`,
 `127.0.0.1:8080 → VM:80`. Правила роутера не менялись, внешние порты не
 открывались. Autoinstall создаёт пользователя `ops` (имя `admin` зарезервировано
