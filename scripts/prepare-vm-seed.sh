@@ -21,7 +21,7 @@ autoinstall:
   timezone: Etc/UTC
   identity:
     hostname: filelab
-    username: admin
+    username: ops
     password: "$HASH"
   ssh:
     install-server: true
@@ -33,8 +33,8 @@ autoinstall:
   packages:
     - openssh-server
   late-commands:
-    - echo 'admin ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/90-admin
-    - chmod 440 /target/etc/sudoers.d/90-admin
+    - echo 'ops ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/90-ops
+    - chmod 440 /target/etc/sudoers.d/90-ops
 EOF
 printf 'instance-id: filelab-seed\nlocal-hostname: filelab\n' > vm/seed/meta-data
 python -I scripts/make-seed-iso.py vm/seed vm/seed.iso

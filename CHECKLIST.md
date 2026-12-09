@@ -54,8 +54,8 @@
 - [x] Ошибочные входы через HTTP: 400/413/failed (docs/evidence/http-errors.json, 11/11 PASS)
 - [x] npm test исправлен на glob tests/*.test.mjs (иначе runner подхватывал scripts/*-test.mjs как тест и заводил второй координатор)
 
-## Этап 5 — Linux-развёртывание [!] стенд не выбран
-- [ ] Ubuntu Server 24.04 LTS VM (ISO скачать; VirtualBox NAT + проброс 2222→22, 8080→80)
+## Этап 5 — Linux-развёртывание [~] с 2026-12-10
+- [x] Ubuntu Server 24.04.5 LTS VM: ISO скачан с releases.ubuntu.com, SHA256 сверен с официальным SHA256SUMS; VM FileLab-Ubuntu-2404 (2 vCPU/4096 MiB/25 GiB, NAT, пробросы только 127.0.0.1: 2222→22, 8080→80); autoinstall seed (CIDATA), ключ vm/keys (не в репо); установка запущена headless
 - [ ] Node 24 LTS на VM (руководство фиксирует v24.22.2), nginx, openssh, sqlite3
 - [ ] Пользователь filelab; /opt/filelab (root, без записи для filelab), /var/www/filelab, /var/lib/filelab, /etc/filelab.env
 - [ ] deploy/: filelab-api.service, filelab-worker.service, filelab.nginx, env-пример, install.sh с явными путями и проверками, VERSION

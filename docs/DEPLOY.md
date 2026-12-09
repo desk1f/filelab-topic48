@@ -47,13 +47,14 @@ $vb = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 
 Пробросы слушают **только 127.0.0.1 хоста**: `127.0.0.1:2222 → VM:22`,
 `127.0.0.1:8080 → VM:80`. Правила роутера не менялись, внешние порты не
-открывались. Autoinstall создаёт пользователя `admin` с ключом из
-`vm/keys/filelab_ed25519.pub`, парольный SSH-вход выключен, sudo без пароля.
+открывались. Autoinstall создаёт пользователя `ops` (имя `admin` зарезервировано
+Ubuntu) с ключом из `vm/keys/filelab_ed25519.pub`, парольный SSH-вход выключен,
+sudo без пароля.
 
 [WIN] Вход после установки:
 
 ```powershell
-ssh -i vm\keys\filelab_ed25519 -p 2222 admin@127.0.0.1
+ssh -i vm\keys\filelab_ed25519 -p 2222 ops@127.0.0.1
 ```
 
 ## 2. Пакеты и Node.js на VM
@@ -77,7 +78,7 @@ sudo tar -xJf node-v24.22.2-linux-x64.tar.xz -C /usr/local --strip-components=1
 
 ```powershell
 git archive --format=tar.gz -o var\release\filelab-48-1.0.0.tar.gz HEAD
-scp -i vm\keys\filelab_ed25519 -P 2222 var\release\filelab-48-1.0.0.tar.gz admin@127.0.0.1:~/
+scp -i vm\keys\filelab_ed25519 -P 2222 var\release\filelab-48-1.0.0.tar.gz ops@127.0.0.1:~/
 ```
 
 [VM]
