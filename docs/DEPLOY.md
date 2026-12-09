@@ -1,0 +1,199 @@
+# Развёртывание с чистой ОС и эксплуатация
+
+Каждая команда помечена местом выполнения:
+**[WIN]** — Windows PowerShell хоста, **[VM]** — Ubuntu VM (SSH или консоль),
+**[REV]** — компьютер проверяющего (другая машина/сеть).
+
+Фактические параметры стенда: VirtualBox 7.2.4, VM `FileLab-Ubuntu-2404`
+(2 vCPU, 4096 MiB RAM, диск 25 GiB VDI, NAT), Ubuntu Server 24.04.5 LTS,
+Node.js v24.22.2 (`/usr/local/bin/node`), nginx из репозитория Ubuntu.
+Локальная разработка: Windows, Node v24.18.0. ISO скачан только с
+`releases.ubuntu.com`, SHA256 сверен с официальным `SHA256SUMS`
+(`97f3d7ffb032c3eb3b23d2c8be9cc76e60c2c1f2c0146ba5ba9fe01cafae0fd8`).
+
+## 1. Стенд (уже выполнен на хосте, команды для воспроизведения)
+
+[WIN] ISO и контрольные суммы:
+
+```powershell
+curl.exe -L -o vm\iso\SHA256SUMS https://releases.ubuntu.com/24.04/SHA256SUMS
+curl.exe -L -o vm\iso\ubuntu-24.04.5-live-server-amd64.iso https://releases.ubuntu.com/24.04/ubuntu-24.04.5-live-server-amd64.iso
+Get-FileHash vm\iso\ubuntu-24.04.5-live-server-amd64.iso -Algorithm SHA256
+# сверить со строкой ubuntu-24.04.5-live-server-amd64.iso в SHA256SUMS
+```
+
+[WIN] Seed autoinstall (ключ и seed не попадают в репозиторий, `vm/` в .gitignore):
+
+```powershell
+bash scripts/prepare-vm-seed.sh   # Git Bash: ключ vm/keys, seed vm/seed.iso
+```
+
+[WIN] Создание VM (существующие Debian-Docker и WSL не затрагиваются):
+
+```powershell
+$vb = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
+& $vb createvm --name FileLab-Ubuntu-2404 --ostype Ubuntu_64 --register
+& $vb modifyvm FileLab-Ubuntu-2404 --memory 4096 --cpus 2 --vram 16 --nic1 nat `
+  --natpf1 "ssh,tcp,127.0.0.1,2222,,22" --natpf1 "http,tcp,127.0.0.1,8080,,80" `
+  --boot1 disk --boot2 dvd --audio-driver none
+& $vb createmedium disk --filename "$PWD\vm\FileLab-Ubuntu-2404.vdi" --size 25600 --format VDI
+& $vb storagectl FileLab-Ubuntu-2404 --name SATA --add sata --controller IntelAhci --portcount 2
+& $vb storageattach FileLab-Ubuntu-2404 --storagectl SATA --port 0 --device 0 --type hdd --medium "$PWD\vm\FileLab-Ubuntu-2404.vdi"
+& $vb storagectl FileLab-Ubuntu-2404 --name IDE --add ide --controller PIIX4
+& $vb storageattach FileLab-Ubuntu-2404 --storagectl IDE --port 0 --device 0 --type dvddrive --medium "$PWD\vm\iso\ubuntu-24.04.5-live-server-amd64.iso"
+& $vb storageattach FileLab-Ubuntu-2404 --storagectl IDE --port 1 --device 0 --type dvddrive --medium "$PWD\vm\seed.iso"
+& $vb startvm FileLab-Ubuntu-2404 --type headless
+```
+
+Пробросы слушают **только 127.0.0.1 хоста**: `127.0.0.1:2222 → VM:22`,
+`127.0.0.1:8080 → VM:80`. Правила роутера не менялись, внешние порты не
+открывались. Autoinstall создаёт пользователя `admin` с ключом из
+`vm/keys/filelab_ed25519.pub`, парольный SSH-вход выключен, sudo без пароля.
+
+[WIN] Вход после установки:
+
+```powershell
+ssh -i vm\keys\filelab_ed25519 -p 2222 admin@127.0.0.1
+```
+
+## 2. Пакеты и Node.js на VM
+
+[VM]
+
+```bash
+sudo apt-get update
+sudo apt-get install -y nginx curl ca-certificates xz-utils
+cd /tmp
+curl -fsSLO https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-x64.tar.xz
+curl -fsSLO https://nodejs.org/dist/v24.22.2/SHASUMS256.txt
+grep ' node-v24.22.2-linux-x64.tar.xz$' SHASUMS256.txt | sha256sum -c -
+sudo tar -xJf node-v24.22.2-linux-x64.tar.xz -C /usr/local --strip-components=1
+/usr/local/bin/node --version   # ожидается v24.22.2
+```
+
+## 3. Установка проекта явным сценарием
+
+[WIN] Архив релиза из Git (без node_modules, секретов, локальных БД и ключей):
+
+```powershell
+git archive --format=tar.gz -o var\release\filelab-48-1.0.0.tar.gz HEAD
+scp -i vm\keys\filelab_ed25519 -P 2222 var\release\filelab-48-1.0.0.tar.gz admin@127.0.0.1:~/
+```
+
+[VM]
+
+```bash
+mkdir -p ~/release && tar -xzf ~/filelab-48-1.0.0.tar.gz -C ~/release
+sudo bash ~/release/deploy/install.sh
+```
+
+`install.sh` идемпотентен (он же update): проверяет root, Node, nginx и
+полноту дерева; создаёт пользователя `filelab`; раскладывает
+`/opt/filelab` (root:root, без записи для filelab), `/var/www/filelab`,
+`/var/lib/filelab` (filelab:filelab 0750), `/etc/filelab.env` (0600);
+`npm ci --omit=dev`; ставит units и nginx-сайт; `enable --now`; сверяет
+`/opt/filelab/VERSION` с `/api/health` и проверяет права от имени filelab.
+Демо-установщик `kit/demo/install-demo.sh` не используется.
+
+## 4. Проверки после установки
+
+[VM]
+
+```bash
+systemctl status filelab-api filelab-worker nginx --no-pager
+curl -s http://127.0.0.1/api/health        # через nginx
+curl -s http://127.0.0.1:3000/api/health   # напрямую Node
+cat /opt/filelab/VERSION                  # должно совпадать с version в health
+journalctl -u filelab-api -u filelab-worker -n 50 --no-pager
+sudo bash ~/release/kit/audit-linux.sh    # read-only аудит преподавателя
+```
+
+[WIN] Транспортная проверка комплектом и смысловая сверка:
+
+```powershell
+node kit/check-http.mjs http://127.0.0.1:8080 kit/cases/48 report-48-vm
+node scripts/verify-artifacts.mjs report-48-vm kit/cases/48
+```
+
+## 5. Испытания независимости и восстановления
+
+[VM] Перезапуск только API: `sudo systemctl restart filelab-api` — running не
+трогаются, история на месте.
+[VM] Остановка worker: `sudo systemctl stop filelab-worker` — API принимает
+задания, они видны как `queued`; `sudo systemctl start filelab-worker` —
+очередь продолжается.
+[VM] Авария: сначала убедиться, что задание `running` (тестовая задержка, п. 6),
+затем `sudo systemctl kill -s SIGKILL --kill-whom=main filelab-worker` и
+`sudo systemctl start filelab-worker` — running → `failed/interrupted` после
+подтверждения смерти детей, очередь продолжается.
+[VM] Выход из SSH: сервисы продолжают работать (systemd).
+[VM] Перезагрузка: `sudo reboot`, затем [WIN] `curl http://127.0.0.1:8080/api/health`
+и повторный SSH — обе службы, сайт и история восстановлены.
+
+## 6. Тестовый профиль задержки и конкурентность
+
+Только для испытаний, никогда в рабочем профиле:
+
+[VM]
+
+```bash
+sudo install -d /etc/systemd/system/filelab-worker.service.d
+sudo install -m 0644 ~/release/deploy/test-delay.conf.example \
+  /etc/systemd/system/filelab-worker.service.d/test-delay.conf
+sudo systemctl daemon-reload && sudo systemctl restart filelab-worker
+# серии заданий, наблюдение queued/running/final, затем:
+sudo rm /etc/systemd/system/filelab-worker.service.d/test-delay.conf
+sudo systemctl daemon-reload && sudo systemctl restart filelab-worker
+```
+
+`MAX_CONCURRENT_JOBS` переключается правкой `/etc/filelab.env` (1 ↔ 2) и
+`sudo systemctl restart filelab-worker`. В production (`NODE_ENV=production`)
+worker игнорирует `TEST_JOB_DELAY_MS` даже если он задан; через HTTP params
+задержка недоступна вообще.
+
+## 7. SSH-доступ преподавателя под root — ТРЕБУЕТСЯ ПОДТВЕРЖДЕНИЕ ПОЛЬЗОВАТЕЛЯ
+
+Сейчас **не настроено** (блокер сдачи). Безопасная процедура, выполнять только
+после явного согласия пользователя; пароль/ключ в репозиторий не помещать.
+
+[VM] Вариант «ключ» (предпочтительно):
+
+```bash
+sudo install -d -m 700 /root/.ssh
+# добавить ПУБЛИЧНЫЙ ключ преподавателя в /root/.ssh/authorized_keys (0600)
+echo 'PermitRootLogin prohibit-password' | sudo tee /etc/ssh/sshd_config.d/99-root.conf
+sudo sshd -t && sudo systemctl restart ssh
+```
+
+[VM] Вариант «пароль»:
+
+```bash
+sudo passwd root                      # задать пароль, передать лично
+echo 'PermitRootLogin yes' | sudo tee /etc/ssh/sshd_config.d/99-root.conf
+sudo sshd -t && sudo systemctl restart ssh
+```
+
+Ubuntu 24.04 использует socket-активацию SSH: проверять и `ssh.service`, и
+`ssh.socket` (`systemctl status ssh.socket`), доступность после reboot —
+фактическим подключением.
+[REV] Проверка с другой машины: `ssh root@ВНЕШНИЙ_АДРЕС -p ПОРТ`.
+
+## 8. Внешний доступ — блокирующее инфраструктурное условие
+
+`127.0.0.1:8080/2222` на хосте и `10.0.2.15` внутри NAT **не являются внешним
+адресом**. Варианты (решение пользователя): проброс портов на роутере,
+VPN/Tailscale-сеть с преподавателем, публичный IP/хостинг. Без этого пункт
+«доступ с компьютера проверяющего» остаётся NOT VERIFIED.
+
+## 9. Расположение сущностей на VM
+
+| Сущность | Путь |
+|---|---|
+| исходный код | `/opt/filelab` (root:root, read-only для filelab) |
+| конфигурация служб | `/etc/systemd/system/filelab-*.service`, `/etc/filelab.env` |
+| конфигурация nginx | `/etc/nginx/sites-available/filelab` |
+| SQLite | `/var/lib/filelab/filelab.sqlite` |
+| входные файлы | `/var/lib/filelab/jobs/<id>/input/` |
+| результаты | `/var/lib/filelab/jobs/<id>/results/` |
+| веб-страница | `/var/www/filelab` |
+| журналы | `journalctl -u filelab-api -u filelab-worker` |

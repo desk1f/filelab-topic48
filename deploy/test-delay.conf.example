@@ -1,0 +1,8 @@
+# TEST-ONLY systemd drop-in for the concurrency trials (assignment test #5).
+# Install as /etc/systemd/system/filelab-worker.service.d/test-delay.conf,
+# then: systemctl daemon-reload && systemctl restart filelab-worker
+# REMOVE the file and restart again after the trials: production must run
+# without the artificial delay. Never expose this via HTTP params.
+[Service]
+Environment=NODE_ENV=test
+Environment=TEST_JOB_DELAY_MS=2500
