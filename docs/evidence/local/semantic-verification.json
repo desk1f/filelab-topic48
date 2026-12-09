@@ -1,0 +1,67 @@
+{
+  "verifiedAt": "2026-12-09T21:59:14.012Z",
+  "outputDir": "D:\\Files\\University\\Projects\\OSBS5semKURSACH\\report-48-local",
+  "caseDir": "D:\\Files\\University\\Projects\\OSBS5semKURSACH\\kit\\cases\\48",
+  "transportOutcome": "transport_passed_semantic_review_required",
+  "jobId": "a5117e65-1079-4123-8659-a8b2ca88a3ad",
+  "checks": [
+    {
+      "name": "users header",
+      "ok": true
+    },
+    {
+      "name": "orders header",
+      "ok": true
+    },
+    {
+      "name": "userIds match expected",
+      "ok": true,
+      "detail": "[\"u0001\",\"u0002\"]"
+    },
+    {
+      "name": "emails all REDACTED",
+      "ok": true
+    },
+    {
+      "name": "orderUserIds match expected",
+      "ok": true,
+      "detail": "[\"u0001\",\"u0001\",\"u0002\"]"
+    },
+    {
+      "name": "every order references an existing alias",
+      "ok": true
+    },
+    {
+      "name": "ordersPerUser over all rows match expected",
+      "ok": true,
+      "detail": "[2,1]"
+    },
+    {
+      "name": "report counts",
+      "ok": true,
+      "detail": "users=2 orders=3"
+    },
+    {
+      "name": "report ordersPerUser matches independent count",
+      "ok": true
+    },
+    {
+      "name": "report ordersPerUserPreserved",
+      "ok": true
+    },
+    {
+      "name": "users-anon.csv literal",
+      "ok": true
+    },
+    {
+      "name": "orders-anon.csv literal",
+      "ok": true
+    },
+    {
+      "name": "no original emails/uids/mapping in public artifacts",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "outcome": "passed"
+}

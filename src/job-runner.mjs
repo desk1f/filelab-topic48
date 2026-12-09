@@ -10,11 +10,14 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { anonymize48, TopicError } from './anonymize48.mjs';
+import { JOB_ID_RE } from './job-store.mjs';
 import { log } from './log.mjs';
 
 const jobId = process.argv[2];
 const dataDir = process.env.DATA_DIR;
-if (!jobId || !dataDir) {
+// Defense-in-depth: the id normally comes from the coordinator's DB row
+// (server-generated UUID), but never build a path from an unchecked string.
+if (!jobId || !JOB_ID_RE.test(jobId) || !dataDir) {
   log('runner_misconfigured');
   process.exit(2);
 }

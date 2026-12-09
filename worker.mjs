@@ -139,6 +139,16 @@ function spawnChild(jobId) {
   });
   proc.on('error', (err) => {
     log('job_spawn_error', { job: jobId, name: err.name });
+    // 'exit' may never fire after a spawn/kill error; finalize the job here
+    // so a slot and a 'running' row cannot be stuck until the timeout.
+    if (children.has(jobId)) {
+      clearTimeout(entry.timer);
+      const code = entry.timedOut ? 'timeout' : 'internal_error';
+      const message = entry.timedOut ? `job exceeded the ${JOB_TIMEOUT_MS} ms time limit` : 'runner process error';
+      markFailed(db, jobId, code, message);
+      log('job_failed', { job: jobId, code, reason: 'process_error' });
+      children.delete(jobId);
+    }
   });
 }
 

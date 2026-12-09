@@ -152,11 +152,21 @@ try {
     }
     const timings = ids.map((id) => {
       const j = finals.find((x) => x.id === id);
-      return { id, state: j.state, queueWaitMs: ms(j.createdAt, j.startedAt), processingMs: ms(j.startedAt, j.finishedAt), totalMs: ms(j.createdAt, j.finishedAt) };
+      return {
+        id, state: j.state,
+        createdAt: j.createdAt, startedAt: j.startedAt, finishedAt: j.finishedAt,
+        queueWaitMs: ms(j.createdAt, j.startedAt), processingMs: ms(j.startedAt, j.finishedAt), totalMs: ms(j.createdAt, j.finishedAt),
+      };
     });
     const ok = finals && maxRunning <= max && (max === 1 ? maxRunning === 1 : maxRunning === 2) && finals.every((j) => j.state === 'succeeded');
     record(`V5 series MAX=${max}: observed max running ${maxRunning}`, ok);
-    save(`v5-series-max${max}.json`, { maxConcurrentJobs: max, observedMaxRunning: maxRunning, timings, samples });
+    save(`v5-series-max${max}.json`, {
+      measuredAt: new Date().toISOString(),
+      seriesSize: 4,
+      allSucceeded: finals.every((j) => j.state === 'succeeded'),
+      timestampSource: 'job.createdAt/startedAt/finishedAt from GET /api/jobs (VM clock, UTC ISO 8601)',
+      maxConcurrentJobs: max, observedMaxRunning: maxRunning, timings, samples,
+    });
   }
 
   // Restore production profile.
