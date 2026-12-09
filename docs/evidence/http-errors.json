@@ -1,0 +1,149 @@
+{
+  "recordedAt": "2026-12-09T22:01:34.781Z",
+  "base": "http://127.0.0.1:3000",
+  "cases": [
+    {
+      "name": "invalid params JSON -> 400",
+      "expectedStatus": 400,
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "invalid_params_json",
+          "message": "params must be a valid JSON string"
+        }
+      },
+      "ok": true
+    },
+    {
+      "name": "non-empty params for topic 48 -> 400",
+      "expectedStatus": 400,
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "invalid_params",
+          "message": "topic 48 accepts no parameters; expected {}"
+        }
+      },
+      "ok": true
+    },
+    {
+      "name": "one file instead of two -> 400",
+      "expectedStatus": 400,
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "wrong_file_count",
+          "message": "topic 48 requires exactly 2 files: users.csv then orders.csv"
+        }
+      },
+      "ok": true
+    },
+    {
+      "name": "three files -> 400",
+      "expectedStatus": 400,
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "wrong_file_count",
+          "message": "topic 48 requires exactly 2 files: users.csv then orders.csv"
+        }
+      },
+      "ok": true
+    },
+    {
+      "name": "no files -> 400",
+      "expectedStatus": 400,
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "no_files",
+          "message": "upload 1..10 files in the repeated \"files\" field"
+        }
+      },
+      "ok": true
+    },
+    {
+      "name": "11 MiB file -> 413",
+      "expectedStatus": 413,
+      "status": 413,
+      "body": {
+        "error": {
+          "code": "file_too_large",
+          "message": "each file must be at most 10 MiB"
+        }
+      },
+      "ok": true
+    },
+    {
+      "name": "54 MiB total -> 413",
+      "expectedStatus": 413,
+      "status": 413,
+      "body": {
+        "error": {
+          "code": "total_too_large",
+          "message": "total upload must be at most 50 MiB"
+        }
+      },
+      "ok": true
+    },
+    {
+      "name": "order references missing uid -> accepted then failed",
+      "expectedStatus": 202,
+      "status": 202,
+      "body": {
+        "id": "e198350b-5706-4308-9306-c59c297d8f3e",
+        "state": "queued",
+        "createdAt": "2026-12-09T22:01:34.286Z"
+      },
+      "ok": true
+    },
+    {
+      "name": "missing-uid job ends failed/unknown_user with no results",
+      "ok": true,
+      "job": {
+        "id": "e198350b-5706-4308-9306-c59c297d8f3e",
+        "state": "failed",
+        "createdAt": "2026-12-09T22:01:34.286Z",
+        "startedAt": "2026-12-09T22:01:34.383Z",
+        "finishedAt": "2026-12-09T22:01:34.440Z",
+        "error": {
+          "code": "unknown_user",
+          "message": "orders.csv: data row 2 references a missing user"
+        },
+        "results": [],
+        "inputCount": 2,
+        "inputBytes": 80
+      }
+    },
+    {
+      "name": "duplicate users.uid -> accepted then failed",
+      "expectedStatus": 202,
+      "status": 202,
+      "body": {
+        "id": "5e7527f6-0691-401e-9be0-44864e16a347",
+        "state": "queued",
+        "createdAt": "2026-12-09T22:01:34.543Z"
+      },
+      "ok": true
+    },
+    {
+      "name": "duplicate-uid job ends failed/duplicate_uid",
+      "ok": true,
+      "job": {
+        "id": "5e7527f6-0691-401e-9be0-44864e16a347",
+        "state": "failed",
+        "createdAt": "2026-12-09T22:01:34.543Z",
+        "startedAt": "2026-12-09T22:01:34.589Z",
+        "finishedAt": "2026-12-09T22:01:34.644Z",
+        "error": {
+          "code": "duplicate_uid",
+          "message": "users.csv: duplicate uid at data row 2"
+        },
+        "results": [],
+        "inputCount": 2,
+        "inputBytes": 71
+      }
+    }
+  ],
+  "outcome": "passed"
+}

@@ -46,12 +46,13 @@
 - [x] Восстановление истории после перезагрузки страницы с API; без innerHTML для недоверенных данных (textContent/createElement)
 - [x] Реальная браузерная проверка Edge headless + CDP (scripts/ui-browser-check.mjs): 8/8 PASS — выбор файлов в input, отправка формой, ID, детали со сводкой и ссылками, восстановление после reload, поиск; свидетельства docs/evidence/ui/
 
-## Этап 4 — локальное тестирование
-- [ ] Все unit + интеграционные тесты зелёные (фактический прогон)
-- [ ] Полный HTTP-путь локально: node check-http.mjs http://127.0.0.1:PORT kit/cases/48 report-48
-- [ ] Независимая смысловая сверка скачанных артефактов с expected.json
-- [ ] Серия 3–5 заданий, лимиты 1 и 2, тестовая задержка 2–3 с (явно помечена), замер очереди/обработки/общего времени
-- [ ] Ошибочные входы через HTTP: 400/413/failed по правилам темы
+## Этап 4 — локальное тестирование [x] 2026-12-10
+- [x] Все unit + интеграционные тесты зелёные: 29/29 (docs/evidence/tests-local.txt)
+- [x] Полный HTTP-путь локально: node kit/check-http.mjs http://127.0.0.1:3000 kit/cases/48 report-48-local → transport_passed_semantic_review_required
+- [x] Независимая смысловая сверка: scripts/verify-artifacts.mjs → 13/13 PASS (report-48-local/semantic-verification.json)
+- [x] Серия 4 задания, лимиты 1 и 2, TEST_JOB_DELAY_MS=2500 (тестовый профиль): maxRunning 1 и 2, FIFO; замеры queue/processing/total по createdAt/startedAt/finishedAt (docs/evidence/series-max1.json, series-max2.json)
+- [x] Ошибочные входы через HTTP: 400/413/failed (docs/evidence/http-errors.json, 11/11 PASS)
+- [x] npm test исправлен на glob tests/*.test.mjs (иначе runner подхватывал scripts/*-test.mjs как тест и заводил второй координатор)
 
 ## Этап 5 — Linux-развёртывание [!] стенд не выбран
 - [ ] Ubuntu Server 24.04 LTS VM (ISO скачать; VirtualBox NAT + проброс 2222→22, 8080→80)

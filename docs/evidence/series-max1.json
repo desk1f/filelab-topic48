@@ -1,0 +1,1016 @@
+{
+  "measuredAt": "2026-12-09T22:03:47.634Z",
+  "base": "http://127.0.0.1:3000",
+  "maxConcurrentJobs": 1,
+  "testJobDelayMs": 2500,
+  "profile": "test (NODE_ENV=test); production ignores TEST_JOB_DELAY_MS",
+  "timestampSource": "job.createdAt / startedAt / finishedAt from GET /api/jobs/:id (UTC ISO 8601, server clock)",
+  "seriesSize": 4,
+  "observedMaxRunning": 1,
+  "allSucceeded": true,
+  "timings": [
+    {
+      "id": "d7faf500-5028-4659-b518-ff19811b7900",
+      "state": "succeeded",
+      "createdAt": "2026-12-09T22:03:26.678Z",
+      "startedAt": "2026-12-09T22:03:26.781Z",
+      "finishedAt": "2026-12-09T22:03:29.359Z",
+      "queueWaitMs": 103,
+      "processingMs": 2578,
+      "totalMs": 2681
+    },
+    {
+      "id": "bebc44d2-ad7e-4e8b-b2b2-242f5bbf29e9",
+      "state": "succeeded",
+      "createdAt": "2026-12-09T22:03:26.685Z",
+      "startedAt": "2026-12-09T22:03:29.490Z",
+      "finishedAt": "2026-12-09T22:03:32.056Z",
+      "queueWaitMs": 2805,
+      "processingMs": 2566,
+      "totalMs": 5371
+    },
+    {
+      "id": "2556c74f-2199-43a3-9733-88568a8ac71a",
+      "state": "succeeded",
+      "createdAt": "2026-12-09T22:03:26.703Z",
+      "startedAt": "2026-12-09T22:03:32.204Z",
+      "finishedAt": "2026-12-09T22:03:34.767Z",
+      "queueWaitMs": 5501,
+      "processingMs": 2563,
+      "totalMs": 8064
+    },
+    {
+      "id": "53f26b60-e03a-4b74-a8c0-c5eed23d0696",
+      "state": "succeeded",
+      "createdAt": "2026-12-09T22:03:26.714Z",
+      "startedAt": "2026-12-09T22:03:34.916Z",
+      "finishedAt": "2026-12-09T22:03:37.490Z",
+      "queueWaitMs": 8202,
+      "processingMs": 2574,
+      "totalMs": 10776
+    }
+  ],
+  "samples": [
+    {
+      "time": "2026-12-09T22:03:26.716Z",
+      "running": 0,
+      "queued": 4,
+      "states": [
+        "d7faf500:queued",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:26.843Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:26.972Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:27.100Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:27.230Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:27.358Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:27.486Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:27.615Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:27.743Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:27.872Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:28.002Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:28.130Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:28.261Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:28.389Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:28.518Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:28.645Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:28.773Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:28.886Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:29.014Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:29.141Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:29.268Z",
+      "running": 1,
+      "queued": 3,
+      "states": [
+        "d7faf500:running",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:29.393Z",
+      "running": 0,
+      "queued": 3,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:queued",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:29.494Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:29.603Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:29.717Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:29.842Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:29.970Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:30.099Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:30.227Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:30.354Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:30.485Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:30.614Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:30.741Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:30.869Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:30.999Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:31.112Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:31.241Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:31.369Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:31.497Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:31.627Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:31.754Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:31.882Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:32.012Z",
+      "running": 1,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:running",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:32.139Z",
+      "running": 0,
+      "queued": 2,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:queued",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:32.267Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:32.394Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:32.522Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:32.652Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:32.779Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:32.908Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:33.037Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:33.165Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:33.293Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:33.422Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:33.550Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:33.680Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:33.808Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:33.934Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:34.063Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:34.192Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:34.320Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:34.449Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:34.577Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:34.707Z",
+      "running": 1,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:running",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:34.835Z",
+      "running": 0,
+      "queued": 1,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:34.963Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:35.091Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:35.221Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:35.348Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:35.477Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:35.605Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:35.733Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:35.862Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:35.989Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:36.116Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:36.245Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:36.371Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:36.501Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:36.630Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:36.759Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:36.885Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:37.015Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:37.142Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:37.270Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:37.396Z",
+      "running": 1,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T22:03:37.524Z",
+      "running": 0,
+      "queued": 0,
+      "states": [
+        "d7faf500:succeeded",
+        "bebc44d2:succeeded",
+        "2556c74f:succeeded",
+        "53f26b60:succeeded"
+      ]
+    }
+  ],
+  "workerLog": [
+    "{\"time\":\"2026-12-09T22:03:26.570Z\",\"event\":\"worker_started\",\"pid\":12576,\"maxConcurrentJobs\":1,\"jobTimeoutMs\":120000,\"testDelayMs\":2500,\"production\":false,\"dataDir\":\"D:\\\\Files\\\\University\\\\Projects\\\\OSBS5semKURSACH\\\\var\\\\lib\"}",
+    "{\"time\":\"2026-12-09T22:03:26.789Z\",\"event\":\"job_started\",\"pid\":12576,\"job\":\"d7faf500-5028-4659-b518-ff19811b7900\",\"childPid\":1556}",
+    "{\"time\":\"2026-12-09T22:03:29.353Z\",\"event\":\"job_runner_done\",\"pid\":1556,\"job\":\"d7faf500-5028-4659-b518-ff19811b7900\",\"artifacts\":3}",
+    "{\"time\":\"2026-12-09T22:03:29.359Z\",\"event\":\"job_succeeded\",\"pid\":12576,\"job\":\"d7faf500-5028-4659-b518-ff19811b7900\",\"artifacts\":3}",
+    "{\"time\":\"2026-12-09T22:03:29.495Z\",\"event\":\"job_started\",\"pid\":12576,\"job\":\"bebc44d2-ad7e-4e8b-b2b2-242f5bbf29e9\",\"childPid\":52088}",
+    "{\"time\":\"2026-12-09T22:03:32.050Z\",\"event\":\"job_runner_done\",\"pid\":52088,\"job\":\"bebc44d2-ad7e-4e8b-b2b2-242f5bbf29e9\",\"artifacts\":3}",
+    "{\"time\":\"2026-12-09T22:03:32.056Z\",\"event\":\"job_succeeded\",\"pid\":12576,\"job\":\"bebc44d2-ad7e-4e8b-b2b2-242f5bbf29e9\",\"artifacts\":3}",
+    "{\"time\":\"2026-12-09T22:03:32.211Z\",\"event\":\"job_started\",\"pid\":12576,\"job\":\"2556c74f-2199-43a3-9733-88568a8ac71a\",\"childPid\":50412}",
+    "{\"time\":\"2026-12-09T22:03:34.759Z\",\"event\":\"job_runner_done\",\"pid\":50412,\"job\":\"2556c74f-2199-43a3-9733-88568a8ac71a\",\"artifacts\":3}",
+    "{\"time\":\"2026-12-09T22:03:34.767Z\",\"event\":\"job_succeeded\",\"pid\":12576,\"job\":\"2556c74f-2199-43a3-9733-88568a8ac71a\",\"artifacts\":3}",
+    "{\"time\":\"2026-12-09T22:03:34.921Z\",\"event\":\"job_started\",\"pid\":12576,\"job\":\"53f26b60-e03a-4b74-a8c0-c5eed23d0696\",\"childPid\":52704}",
+    "{\"time\":\"2026-12-09T22:03:37.482Z\",\"event\":\"job_runner_done\",\"pid\":52704,\"job\":\"53f26b60-e03a-4b74-a8c0-c5eed23d0696\",\"artifacts\":3}",
+    "{\"time\":\"2026-12-09T22:03:37.491Z\",\"event\":\"job_succeeded\",\"pid\":12576,\"job\":\"53f26b60-e03a-4b74-a8c0-c5eed23d0696\",\"artifacts\":3}"
+  ]
+}
