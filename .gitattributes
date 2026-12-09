@@ -1,0 +1,6 @@
+# Keep LF everywhere so scripts deployed to Linux never carry CRLF.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+*.iso binary

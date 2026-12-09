@@ -29,17 +29,17 @@
 - [x] Доп. кейсы: изменённый допустимый; отсутствующий uid; повтор uid; повторный запуск; пустые orders; кавычки/запятая/перенос в поле; битый UTF-8; неверные заголовки; пустой/повреждённый CSV; неверное число файлов
 - [x] Правило сортировки зафиксировано в README и тестах (отдельный тест "2" vs "10": строковый порядок, "10" раньше "2" — техническое допущение)
 
-## Этап 2 — инфраструктура (SQLite, API, worker)
-- [ ] SQLite-схема (node:sqlite или библиотека с фиксацией версии), WAL/busy timeout, короткие транзакции
-- [ ] server.mjs: GET /api/health (status ok, version, topic "48"), POST /api/jobs (multipart files+params, 202/400/413), GET /api/jobs ({jobs:[…]} ≤100), GET /api/jobs/:id (404), GET /api/jobs/:id/results/:name
-- [ ] Лимиты: 1–10 файлов (тема 48: ровно 2, роли по порядку case.json), 10 MiB/файл, 50 MiB сумма; пути строит сервер, без path traversal, без shell:true
-- [ ] Состояния queued/running/succeeded/failed; createdAt/startedAt/finishedAt (UTC); атомарный захват, без двойного запуска; очередь по времени принятия
-- [ ] MAX_CONCURRENT_JOBS конфигурируется (испытания с 1 и 2)
-- [ ] worker.mjs: отдельный процесс, дочерний процесс на задание, PID в журнале, тайм-аут 120 с
-- [ ] Восстановление: после аварии worker running → failed/interrupted (после подтверждения завершения старых детей); перезапуск API не трогает чужую работу
-- [ ] Результаты: временный файл → rename → только потом succeeded
-- [ ] Журналы: accepted/started/succeeded/failed/recovery, без содержимого файлов и email
-- [ ] Интеграционные тесты очереди, состояний, ошибок, независимости API/worker
+## Этап 2 — инфраструктура (SQLite, API, worker) [x] 2026-12-10
+- [x] SQLite-схема (node:sqlite), WAL/busy_timeout=5000, короткие транзакции (BEGIN IMMEDIATE при захвате)
+- [x] server.mjs: GET /api/health (status ok, version из VERSION, topic "48"), POST /api/jobs (multipart files+params, 202/400/413), GET /api/jobs ({jobs:[…]} ≤100), GET /api/jobs/:id (404), GET /api/jobs/:id/results/:name (whitelist из манифеста)
+- [x] Лимиты: 1–10 файлов (тема 48: ровно 2, роли по порядку), 10 MiB/файл, 50 MiB сумма; пути строит сервер, без path traversal (тесты сырыми HTTP-путями), без shell:true
+- [x] Состояния queued/running/succeeded/failed; createdAt/startedAt/finishedAt (UTC ISO Z); атомарный захват, без двойного запуска; очередь по времени принятия + seq
+- [x] MAX_CONCURRENT_JOBS конфигурируется; интеграционные тесты 1 и 2 (max running = 1 и = 2, FIFO)
+- [x] worker.mjs: координатор + fork на задание, PID в журнале и БД, тайм-аут JOB_TIMEOUT_MS=120000 (тест с 1 с)
+- [x] Восстановление: running → failed/interrupted после подтверждения смерти детей (SIGTERM→SIGKILL); перезапуск API не трогает running (тест); Windows: дети умирают вместе с родителем (IPC), Linux-орфаны проверяются на этапе 5
+- [x] Результаты: tmp-файл → rename → манифест → проверка координатором → только потом succeeded
+- [x] Журналы: accepted/started/succeeded/failed/recovery/timeout, без содержимого файлов и email
+- [x] Интеграционные тесты: 9/9 pass (очередь, состояния, лимиты 400/413, независимость API/worker, stop/crash worker, тайм-аут, production игнорирует TEST_JOB_DELAY_MS); всего 29/29
 
 ## Этап 3 — веб-интерфейс
 - [ ] public/: выбор users.csv и orders.csv с ролями, отправка, ID, список/поиск заданий, статус, обновление, ошибка, ссылки на результаты, сводка (кол-во пользователей/заказов, ordersPerUser)

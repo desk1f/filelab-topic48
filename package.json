@@ -1,6 +1,6 @@
 {
   "name": "filelab-48",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Course project, topic 48: pseudonymization of linked CSV tables with referential integrity",
