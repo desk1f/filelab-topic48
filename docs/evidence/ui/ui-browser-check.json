@@ -1,0 +1,47 @@
+{
+  "startedAt": "2026-12-09T21:57:11.192Z",
+  "base": "http://127.0.0.1:3000",
+  "checks": [
+    {
+      "name": "page loads and health line shows ok",
+      "ok": true
+    },
+    {
+      "name": "both role inputs hold files",
+      "ok": true,
+      "detail": "[\"users.csv\",\"orders.csv\"]"
+    },
+    {
+      "name": "form submit accepted, ID shown",
+      "ok": true,
+      "detail": "Задание принято: 7c993cfd-33ba-424e-957f-140788535ea3 (состояние: в очереди)."
+    },
+    {
+      "name": "browser-submitted job succeeded",
+      "ok": true,
+      "detail": "succeeded"
+    },
+    {
+      "name": "details show summary and result links",
+      "ok": true
+    },
+    {
+      "name": "result links point at this job",
+      "ok": true,
+      "detail": "[\"/api/jobs/7c993cfd-33ba-424e-957f-140788535ea3/results/users-anon.csv\",\"/api/jobs/7c993cfd-33ba-424e-957f-140788535ea3/results/orders-anon.csv\",\"/api/jobs/7c993cfd-33ba-424e-957f-140788535ea3/results/report.json\"]"
+    },
+    {
+      "name": "history restored after reload",
+      "ok": true,
+      "detail": "4 jobs rendered"
+    },
+    {
+      "name": "search filters by state",
+      "ok": true,
+      "detail": "[\"ошибка\"]"
+    }
+  ],
+  "jobId": "7c993cfd-33ba-424e-957f-140788535ea3",
+  "finishedAt": "2026-12-09T21:57:14.200Z",
+  "outcome": "passed"
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FileLab — тема 48</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>FileLab · тема 48</h1>
+    <p class="subtitle">Обезличивание связанных таблиц с сохранением ссылок (учебная псевдонимизация)</p>
+    <p class="health" id="health">проверка сервера…</p>
+  </header>
+
+  <main>
+    <section class="card" id="upload-card">
+      <h2>Новое задание</h2>
+      <p class="hint">Два CSV-файла в фиксированных ролях. Имена файлов — только подписи; роли назначаются по порядку.</p>
+      <form id="upload-form">
+        <div class="file-row">
+          <label for="file-users">1. users.csv <span class="cols">колонки: uid,email</span></label>
+          <input type="file" id="file-users" accept=".csv,text/csv" required>
+        </div>
+        <div class="file-row">
+          <label for="file-orders">2. orders.csv <span class="cols">колонки: oid,uid,item</span></label>
+          <input type="file" id="file-orders" accept=".csv,text/csv" required>
+        </div>
+        <button type="submit" id="submit-btn">Отправить задание</button>
+        <p class="status-line" id="submit-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>Задания</h2>
+        <div class="list-controls">
+          <input type="search" id="search" placeholder="поиск по ID или состоянию" aria-label="поиск заданий">
+          <button type="button" id="refresh-btn">Обновить</button>
+        </div>
+      </div>
+      <p class="hint">История хранится на сервере и восстанавливается после перезагрузки страницы. Время показано в вашем часовом поясе.</p>
+      <div id="jobs"></div>
+    </section>
+
+    <section class="card" id="details-card" hidden>
+      <h2>Задание <span id="details-id" class="mono"></span></h2>
+      <dl id="details-fields"></dl>
+      <div id="details-error" class="error-box" hidden></div>
+      <div id="details-summary" hidden></div>
+      <div id="details-results"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Курсовая работа по дисциплине «Операционные среды больших систем». API и worker — независимые службы; очередь переживает перезапуски.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
