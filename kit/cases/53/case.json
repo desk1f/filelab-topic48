@@ -1,0 +1,12 @@
+{
+  "code": "53",
+  "variant": 53,
+  "params": {},
+  "files": [
+    "../../fixtures/53/bom.csv",
+    "../../fixtures/53/orders.csv",
+    "../../fixtures/53/stock.csv"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой первый файловый сервис</title>
+<style>
+  body { max-width: 700px; margin: 40px auto; padding: 0 20px; font: 18px/1.5 sans-serif; }
+  button, input { font: inherit; margin: 8px 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #eee; padding: 16px; }
+</style>
+<h1>Мой первый файловый сервис</h1>
+<p>Выберите текстовый файл UTF-8 размером до 1 MiB. Сервер посчитает байты и строки.</p>
+<button id="health" type="button">Проверить сервер</button>
+<form id="upload">
+  <label for="file">Текстовый файл</label><br>
+  <input id="file" type="file" required><br>
+  <button id="send" type="submit">Отправить файл</button>
+</form>
+<pre id="answer" aria-live="polite">Здесь появится ответ сервера</pre>
+<script src="/app.js"></script>
+</html>

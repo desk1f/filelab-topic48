@@ -1,0 +1,8 @@
+{
+  "name": "filelab-web-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": { "express": "^5.0.0", "multer": "^2.0.0" }
+}

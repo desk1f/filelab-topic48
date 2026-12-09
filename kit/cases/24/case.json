@@ -1,0 +1,13 @@
+{
+  "code": "24",
+  "variant": 24,
+  "params": {
+    "query": "кот спит"
+  },
+  "files": [
+    "../../fixtures/24/one.txt",
+    "../../fixtures/24/two.txt"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

@@ -1,0 +1,10 @@
+{
+  "code": "38",
+  "variant": 38,
+  "params": {},
+  "files": [
+    "../../fixtures/38/events.jsonl"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

@@ -1,0 +1,10 @@
+{
+  "code": "45",
+  "variant": 45,
+  "params": {},
+  "files": [
+    "../../fixtures/45/application.log"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

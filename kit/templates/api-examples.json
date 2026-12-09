@@ -1,0 +1,71 @@
+{
+  "note": "Примеры формы ответа. Это данные документации, а не работающий сервер. Идентификаторы, времена, версия и размеры в своей работе будут другими.",
+  "health": {
+    "status": "ok",
+    "version": "submission-1",
+    "topic": "08"
+  },
+  "acceptedResponse": {
+    "id": "example-job-001",
+    "state": "queued"
+  },
+  "queuedJob": {
+    "id": "example-job-001",
+    "state": "queued",
+    "createdAt": "2026-11-02T09:00:00Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "error": null,
+    "results": []
+  },
+  "runningJob": {
+    "id": "example-job-001",
+    "state": "running",
+    "createdAt": "2026-11-02T09:00:00Z",
+    "startedAt": "2026-11-02T09:00:02Z",
+    "finishedAt": null,
+    "error": null,
+    "results": []
+  },
+  "succeededJob": {
+    "id": "example-job-001",
+    "state": "succeeded",
+    "createdAt": "2026-11-02T09:00:00Z",
+    "startedAt": "2026-11-02T09:00:02Z",
+    "finishedAt": "2026-11-02T09:00:03Z",
+    "error": null,
+    "results": [
+      {
+        "name": "dictionary.csv",
+        "size": 120,
+        "url": "/api/jobs/example-job-001/results/dictionary.csv"
+      },
+      {
+        "name": "top.json",
+        "size": 80,
+        "url": "/api/jobs/example-job-001/results/top.json"
+      }
+    ]
+  },
+  "failedJob": {
+    "id": "example-job-002",
+    "state": "failed",
+    "createdAt": "2026-11-02T09:10:00Z",
+    "startedAt": "2026-11-02T09:10:01Z",
+    "finishedAt": "2026-11-02T09:10:02Z",
+    "error": {
+      "code": "invalid_utf8",
+      "message": "Входной файл не является корректным UTF-8"
+    },
+    "results": []
+  },
+  "listResponse": {
+    "jobs": []
+  },
+  "invalidParameterResponse": {
+    "error": {
+      "code": "invalid_params",
+      "message": "topN должен быть целым от 1 до 100"
+    }
+  }
+}

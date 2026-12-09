@@ -1,0 +1,17 @@
+{
+  "topic": "31",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "headings": [
+      "A",
+      "B"
+    ],
+    "errors": [
+      {
+        "code": "level_jump",
+        "line": 2
+      }
+    ],
+    "unclosedCodeBlocks": 0
+  }
+}

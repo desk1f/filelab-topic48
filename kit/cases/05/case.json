@@ -1,0 +1,11 @@
+{
+  "code": "05",
+  "variant": 5,
+  "params": {},
+  "files": [
+    "../../fixtures/05/gray.png",
+    "../../fixtures/05/palette.json"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

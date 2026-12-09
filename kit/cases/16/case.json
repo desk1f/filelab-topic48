@@ -1,0 +1,11 @@
+{
+  "code": "16",
+  "variant": 16,
+  "params": {},
+  "files": [
+    "../../fixtures/16/old.zip",
+    "../../fixtures/16/new.zip"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

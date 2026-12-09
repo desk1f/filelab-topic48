@@ -1,0 +1,11 @@
+{
+  "code": "47",
+  "variant": 47,
+  "params": {},
+  "files": [
+    "../../fixtures/47/inputs.zip",
+    "../../fixtures/47/pipeline.json"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

@@ -1,0 +1,18 @@
+{
+  "stages": [
+    {
+      "id": "upper",
+      "operation": "upper_utf8",
+      "inputs": [
+        "file:a.txt"
+      ]
+    },
+    {
+      "id": "hash",
+      "operation": "sha256_text",
+      "inputs": [
+        "stage:upper"
+      ]
+    }
+  ]
+}

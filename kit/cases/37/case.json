@@ -1,0 +1,13 @@
+{
+  "code": "37",
+  "variant": 37,
+  "params": {
+    "step": 5,
+    "maxGap": 10
+  },
+  "files": [
+    "../../fixtures/37/series.csv"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

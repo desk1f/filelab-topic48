@@ -1,0 +1,9 @@
+{
+  "topic": "18",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "logicalBytes": 12,
+    "uniqueBytesWithinJob": 8,
+    "uniqueBlocksWithinJob": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "code": "01",
+  "variant": 1,
+  "params": {
+    "columns": 2,
+    "cellWidth": 4,
+    "cellHeight": 4,
+    "gap": 0
+  },
+  "files": [
+    "../../fixtures/01/red.png",
+    "../../fixtures/01/blue.png"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

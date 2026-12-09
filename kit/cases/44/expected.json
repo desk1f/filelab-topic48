@@ -1,0 +1,11 @@
+{
+  "topic": "44",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "alertTimes": [
+      2
+    ],
+    "alertCount": 1,
+    "failureHistoryAfterSuccess": 0
+  }
+}

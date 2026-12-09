@@ -1,0 +1,15 @@
+{
+  "topic": "28",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "checkedLinks": 2,
+    "validLinks": 1,
+    "errors": [
+      {
+        "file": "readme.md",
+        "line": 4,
+        "code": "missing_file"
+      }
+    ]
+  }
+}

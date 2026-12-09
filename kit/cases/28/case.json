@@ -1,0 +1,10 @@
+{
+  "code": "28",
+  "variant": 28,
+  "params": {},
+  "files": [
+    "../../fixtures/28/docs.zip"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

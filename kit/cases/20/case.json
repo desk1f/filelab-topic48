@@ -1,0 +1,12 @@
+{
+  "code": "20",
+  "variant": 20,
+  "params": {},
+  "files": [
+    "../../fixtures/20/safe.zip"
+  ],
+  "negativeFiles": [
+    "../../fixtures/20/traversal.zip"
+  ],
+  "additionalFiles": []
+}

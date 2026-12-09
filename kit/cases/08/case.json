@@ -1,0 +1,12 @@
+{
+  "code": "08",
+  "variant": 8,
+  "params": {},
+  "files": [
+    "../../fixtures/08/query.png",
+    "../../fixtures/08/red.png",
+    "../../fixtures/08/blue.png"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

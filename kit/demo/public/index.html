@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка учебного сервера</title>
+<style>body{max-width:48rem;margin:3rem auto;padding:0 1rem;font:18px/1.5 system-ui;color:#202020}button{font:inherit;padding:.5rem 1rem}pre{white-space:pre-wrap;background:#f2f2f2;padding:1rem}h1{font-size:1.7rem}</style>
+<h1>Проверка учебного сервера</h1>
+<p>Эта страница проверяет путь браузер → Nginx → Node. Обработка файлов и очередь в демонстрационном примере отсутствуют.</p>
+<button id="refresh">Проверить API</button>
+<pre id="output" aria-live="polite">Ожидание проверки</pre>
+<script>
+const output = document.querySelector('#output');
+async function refresh() {
+  try {
+    const response = await fetch('/api/health', {cache: 'no-store'});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    output.textContent = JSON.stringify(await response.json(), null, 2);
+  } catch (e) { output.textContent = `Не удалось обратиться к API: ${e.message}`; }
+}
+document.querySelector('#refresh').addEventListener('click', refresh);
+refresh();
+</script>
+</html>

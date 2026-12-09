@@ -1,0 +1,21 @@
+{
+  "topic": "36",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "matched": [
+      "T1"
+    ],
+    "amountMismatch": [
+      "T2"
+    ],
+    "bankOnly": [
+      "T3"
+    ],
+    "ledgerOnly": [
+      "T4"
+    ],
+    "bankTotal": 350,
+    "ledgerTotal": 360,
+    "difference": -10
+  }
+}

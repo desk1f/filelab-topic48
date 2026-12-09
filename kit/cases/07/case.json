@@ -1,0 +1,10 @@
+{
+  "code": "07",
+  "variant": 7,
+  "params": {},
+  "files": [
+    "../../fixtures/07/mask.png"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

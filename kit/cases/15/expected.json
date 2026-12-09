@@ -1,0 +1,15 @@
+{
+  "topic": "15",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "groups": [
+      [
+        "a.txt",
+        "b.dat"
+      ]
+    ],
+    "totalBytes": 9,
+    "uniqueContentBytes": 6,
+    "duplicateBytes": 3
+  }
+}

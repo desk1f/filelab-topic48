@@ -1,0 +1,10 @@
+{
+  "code": "43",
+  "variant": 43,
+  "params": {},
+  "files": [
+    "../../fixtures/43/spans.json"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

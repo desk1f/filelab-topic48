@@ -1,0 +1,13 @@
+{
+  "code": "03",
+  "variant": 3,
+  "params": {
+    "threshold": 0
+  },
+  "files": [
+    "../../fixtures/03/before.png",
+    "../../fixtures/03/after.png"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

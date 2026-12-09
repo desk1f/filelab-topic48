@@ -1,0 +1,13 @@
+{
+  "code": "10",
+  "variant": 10,
+  "params": {
+    "threshold": 0,
+    "minSilenceFrames": 2
+  },
+  "files": [
+    "../../fixtures/10/pauses.wav"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

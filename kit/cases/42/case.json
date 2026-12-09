@@ -1,0 +1,12 @@
+{
+  "code": "42",
+  "variant": 42,
+  "params": {
+    "gapSeconds": 10
+  },
+  "files": [
+    "../../fixtures/42/events.jsonl"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

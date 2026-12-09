@@ -1,0 +1,13 @@
+{
+  "code": "12",
+  "variant": 12,
+  "params": {},
+  "files": [
+    "../../fixtures/12/source.wav",
+    "../../fixtures/12/cuts.json"
+  ],
+  "negativeFiles": [
+    "../../fixtures/12/duplicate-cuts.json"
+  ],
+  "additionalFiles": []
+}

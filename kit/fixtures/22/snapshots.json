@@ -1,0 +1,22 @@
+[
+  {
+    "id": "S1",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "parent": null
+  },
+  {
+    "id": "S2",
+    "createdAt": "2026-01-02T00:00:00Z",
+    "parent": "S1"
+  },
+  {
+    "id": "S3",
+    "createdAt": "2026-01-03T00:00:00Z",
+    "parent": "S2"
+  },
+  {
+    "id": "S4",
+    "createdAt": "2026-01-04T00:00:00Z",
+    "parent": null
+  }
+]

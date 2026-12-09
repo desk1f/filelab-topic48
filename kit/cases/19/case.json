@@ -1,0 +1,12 @@
+{
+  "code": "19",
+  "variant": 19,
+  "params": {},
+  "files": [
+    "../../fixtures/19/manifest.json",
+    "../../fixtures/19/a.bin",
+    "../../fixtures/19/parity.bin"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

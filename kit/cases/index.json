@@ -1,0 +1,267 @@
+[
+  {
+    "code": "01",
+    "variant": 1,
+    "path": "cases/01/case.json"
+  },
+  {
+    "code": "02",
+    "variant": 2,
+    "path": "cases/02/case.json"
+  },
+  {
+    "code": "03",
+    "variant": 3,
+    "path": "cases/03/case.json"
+  },
+  {
+    "code": "04",
+    "variant": 4,
+    "path": "cases/04/case.json"
+  },
+  {
+    "code": "05",
+    "variant": 5,
+    "path": "cases/05/case.json"
+  },
+  {
+    "code": "06",
+    "variant": 6,
+    "path": "cases/06/case.json"
+  },
+  {
+    "code": "07",
+    "variant": 7,
+    "path": "cases/07/case.json"
+  },
+  {
+    "code": "08",
+    "variant": 8,
+    "path": "cases/08/case.json"
+  },
+  {
+    "code": "09",
+    "variant": 9,
+    "path": "cases/09/case.json"
+  },
+  {
+    "code": "10",
+    "variant": 10,
+    "path": "cases/10/case.json"
+  },
+  {
+    "code": "11",
+    "variant": 11,
+    "path": "cases/11/case.json"
+  },
+  {
+    "code": "12",
+    "variant": 12,
+    "path": "cases/12/case.json"
+  },
+  {
+    "code": "13",
+    "variant": 13,
+    "path": "cases/13/case.json"
+  },
+  {
+    "code": "14",
+    "variant": 14,
+    "path": "cases/14/case.json"
+  },
+  {
+    "code": "15",
+    "variant": 15,
+    "path": "cases/15/case.json"
+  },
+  {
+    "code": "16",
+    "variant": 16,
+    "path": "cases/16/case.json"
+  },
+  {
+    "code": "17",
+    "variant": 17,
+    "path": "cases/17/case.json"
+  },
+  {
+    "code": "18",
+    "variant": 18,
+    "path": "cases/18/case.json"
+  },
+  {
+    "code": "19",
+    "variant": 19,
+    "path": "cases/19/case.json"
+  },
+  {
+    "code": "20",
+    "variant": 20,
+    "path": "cases/20/case.json"
+  },
+  {
+    "code": "21",
+    "variant": 21,
+    "path": "cases/21/case.json"
+  },
+  {
+    "code": "22",
+    "variant": 22,
+    "path": "cases/22/case.json"
+  },
+  {
+    "code": "23",
+    "variant": 23,
+    "path": "cases/23/case.json"
+  },
+  {
+    "code": "24",
+    "variant": 24,
+    "path": "cases/24/case.json"
+  },
+  {
+    "code": "25",
+    "variant": 25,
+    "path": "cases/25/case.json"
+  },
+  {
+    "code": "26",
+    "variant": 26,
+    "path": "cases/26/case.json"
+  },
+  {
+    "code": "27",
+    "variant": 27,
+    "path": "cases/27/case.json"
+  },
+  {
+    "code": "28",
+    "variant": 28,
+    "path": "cases/28/case.json"
+  },
+  {
+    "code": "29",
+    "variant": 29,
+    "path": "cases/29/case.json"
+  },
+  {
+    "code": "30",
+    "variant": 30,
+    "path": "cases/30/case.json"
+  },
+  {
+    "code": "31",
+    "variant": 31,
+    "path": "cases/31/case.json"
+  },
+  {
+    "code": "32",
+    "variant": 32,
+    "path": "cases/32/case.json"
+  },
+  {
+    "code": "33",
+    "variant": 33,
+    "path": "cases/33/case.json"
+  },
+  {
+    "code": "34",
+    "variant": 34,
+    "path": "cases/34/case.json"
+  },
+  {
+    "code": "35",
+    "variant": 35,
+    "path": "cases/35/case.json"
+  },
+  {
+    "code": "36",
+    "variant": 36,
+    "path": "cases/36/case.json"
+  },
+  {
+    "code": "37",
+    "variant": 37,
+    "path": "cases/37/case.json"
+  },
+  {
+    "code": "38",
+    "variant": 38,
+    "path": "cases/38/case.json"
+  },
+  {
+    "code": "39",
+    "variant": 39,
+    "path": "cases/39/case.json"
+  },
+  {
+    "code": "40",
+    "variant": 40,
+    "path": "cases/40/case.json"
+  },
+  {
+    "code": "41",
+    "variant": 41,
+    "path": "cases/41/case.json"
+  },
+  {
+    "code": "42",
+    "variant": 42,
+    "path": "cases/42/case.json"
+  },
+  {
+    "code": "43",
+    "variant": 43,
+    "path": "cases/43/case.json"
+  },
+  {
+    "code": "44",
+    "variant": 44,
+    "path": "cases/44/case.json"
+  },
+  {
+    "code": "45",
+    "variant": 45,
+    "path": "cases/45/case.json"
+  },
+  {
+    "code": "46",
+    "variant": 46,
+    "path": "cases/46/case.json"
+  },
+  {
+    "code": "47",
+    "variant": 47,
+    "path": "cases/47/case.json"
+  },
+  {
+    "code": "48",
+    "variant": 48,
+    "path": "cases/48/case.json"
+  },
+  {
+    "code": "49",
+    "variant": 49,
+    "path": "cases/49/case.json"
+  },
+  {
+    "code": "50",
+    "variant": 50,
+    "path": "cases/50/case.json"
+  },
+  {
+    "code": "51",
+    "variant": 51,
+    "path": "cases/51/case.json"
+  },
+  {
+    "code": "52",
+    "variant": 52,
+    "path": "cases/52/case.json"
+  },
+  {
+    "code": "53",
+    "variant": 53,
+    "path": "cases/53/case.json"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "a.bin",
+    "size": 3,
+    "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81"
+  },
+  {
+    "name": "b.bin",
+    "size": 3,
+    "sha256": "3774fed6f81e6d77fb664109f8ac3e35088e89722c6c8747166afe631cfcf43a"
+  }
+]

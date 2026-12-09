@@ -1,0 +1,8 @@
+{
+  "name": "filelab-infrastructure-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24 <25"},
+  "scripts": {"start": "node server.mjs", "worker": "node worker.mjs"}
+}

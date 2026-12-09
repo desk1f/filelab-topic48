@@ -1,0 +1,12 @@
+{
+  "code": "21",
+  "variant": 21,
+  "params": {},
+  "files": [
+    "../../fixtures/21/a.txt",
+    "../../fixtures/21/b.txt",
+    "../../fixtures/21/empty.bin"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

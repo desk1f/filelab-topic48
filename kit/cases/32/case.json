@@ -1,0 +1,11 @@
+{
+  "code": "32",
+  "variant": 32,
+  "params": {},
+  "files": [
+    "../../fixtures/32/data.csv",
+    "../../fixtures/32/schema.json"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

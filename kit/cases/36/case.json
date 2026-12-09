@@ -1,0 +1,11 @@
+{
+  "code": "36",
+  "variant": 36,
+  "params": {},
+  "files": [
+    "../../fixtures/36/bank.csv",
+    "../../fixtures/36/ledger.csv"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

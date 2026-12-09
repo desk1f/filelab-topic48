@@ -1,0 +1,10 @@
+{
+  "code": "40",
+  "variant": 40,
+  "params": {},
+  "files": [
+    "../../fixtures/40/intervals.csv"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

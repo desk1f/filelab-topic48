@@ -1,0 +1,10 @@
+{
+  "code": "31",
+  "variant": 31,
+  "params": {},
+  "files": [
+    "../../fixtures/31/source.md"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

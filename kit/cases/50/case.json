@@ -1,0 +1,15 @@
+{
+  "code": "50",
+  "variant": 50,
+  "params": {
+    "packages": 2
+  },
+  "files": [
+    "../../fixtures/50/f1.bin",
+    "../../fixtures/50/f2.bin",
+    "../../fixtures/50/f3.bin",
+    "../../fixtures/50/f4.bin"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

@@ -1,0 +1,11 @@
+{
+  "code": "30",
+  "variant": 30,
+  "params": {},
+  "files": [
+    "../../fixtures/30/source.txt",
+    "../../fixtures/30/entities.json"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

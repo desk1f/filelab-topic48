@@ -1,0 +1,12 @@
+{
+  "code": "27",
+  "variant": 27,
+  "params": {},
+  "files": [
+    "../../fixtures/27/utf16.txt"
+  ],
+  "negativeFiles": [
+    "../../fixtures/27/broken-utf16.txt"
+  ],
+  "additionalFiles": []
+}

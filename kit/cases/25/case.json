@@ -1,0 +1,11 @@
+{
+  "code": "25",
+  "variant": 25,
+  "params": {},
+  "files": [
+    "../../fixtures/25/old.txt",
+    "../../fixtures/25/new.txt"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

@@ -1,0 +1,12 @@
+{
+  "code": "39",
+  "variant": 39,
+  "params": {},
+  "files": [
+    "../../fixtures/39/cells.json"
+  ],
+  "negativeFiles": [
+    "../../fixtures/39/cycle.json"
+  ],
+  "additionalFiles": []
+}

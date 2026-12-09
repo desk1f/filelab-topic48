@@ -1,0 +1,10 @@
+[
+  {
+    "from": "a.txt",
+    "to": "b.txt"
+  },
+  {
+    "from": "b.txt",
+    "to": "a.txt"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "topic": "49",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/obj/x"
+      },
+      {
+        "op": "replace",
+        "path": "/a",
+        "value": 2
+      },
+      {
+        "op": "replace",
+        "path": "/list",
+        "value": [
+          1,
+          2
+        ]
+      },
+      {
+        "op": "add",
+        "path": "/obj/y",
+        "value": 3
+      }
+    ],
+    "reconstructed": {
+      "a": 2,
+      "obj": {
+        "y": 3
+      },
+      "list": [
+        1,
+        2
+      ]
+    }
+  }
+}

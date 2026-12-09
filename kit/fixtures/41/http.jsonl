@@ -1,0 +1,3 @@
+{"path": "/a", "status": 200, "durationMs": 10, "bytes": 100}
+{"path": "/a", "status": 500, "durationMs": 20, "bytes": 200}
+{"path": "/b", "status": 200, "durationMs": 100, "bytes": 50}

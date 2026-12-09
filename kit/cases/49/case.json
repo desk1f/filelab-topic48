@@ -1,0 +1,11 @@
+{
+  "code": "49",
+  "variant": 49,
+  "params": {},
+  "files": [
+    "../../fixtures/49/old.json",
+    "../../fixtures/49/new.json"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

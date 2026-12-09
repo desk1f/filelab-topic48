@@ -1,0 +1,14 @@
+{
+  "code": "09",
+  "variant": 9,
+  "params": {
+    "targetPeak": 10000
+  },
+  "files": [
+    "../../fixtures/09/levels.wav"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": [
+    "../../fixtures/09/silence.wav"
+  ]
+}

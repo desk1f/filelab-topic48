@@ -1,0 +1,12 @@
+{
+  "code": "22",
+  "variant": 22,
+  "params": {
+    "keepNewest": 2
+  },
+  "files": [
+    "../../fixtures/22/snapshots.json"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

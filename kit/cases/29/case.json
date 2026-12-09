@@ -1,0 +1,11 @@
+{
+  "code": "29",
+  "variant": 29,
+  "params": {},
+  "files": [
+    "../../fixtures/29/template.html",
+    "../../fixtures/29/data.csv"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

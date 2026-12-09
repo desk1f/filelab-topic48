@@ -1,0 +1,21 @@
+{
+  "topic": "25",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "deletions": 1,
+    "insertions": 2,
+    "reconstructedLines": [
+      "A",
+      "X",
+      "C",
+      "D"
+    ],
+    "operations": [
+      "equal",
+      "delete",
+      "insert",
+      "equal",
+      "insert"
+    ]
+  }
+}

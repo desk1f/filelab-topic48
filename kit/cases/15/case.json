@@ -1,0 +1,13 @@
+{
+  "code": "15",
+  "variant": 15,
+  "params": {},
+  "files": [
+    "../../fixtures/15/a.txt",
+    "../../fixtures/15/b.dat",
+    "../../fixtures/15/c.txt",
+    "../../fixtures/15/empty.bin"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

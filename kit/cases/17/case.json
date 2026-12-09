@@ -1,0 +1,11 @@
+{
+  "code": "17",
+  "variant": 17,
+  "params": {},
+  "files": [
+    "../../fixtures/17/base.zip",
+    "../../fixtures/17/changes.zip"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

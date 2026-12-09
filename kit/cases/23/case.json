@@ -1,0 +1,11 @@
+{
+  "code": "23",
+  "variant": 23,
+  "params": {},
+  "files": [
+    "../../fixtures/23/files.zip",
+    "../../fixtures/23/rename.json"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

@@ -1,0 +1,13 @@
+{
+  "code": "18",
+  "variant": 18,
+  "params": {
+    "blockSize": 2
+  },
+  "files": [
+    "../../fixtures/18/first.bin",
+    "../../fixtures/18/second.bin"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

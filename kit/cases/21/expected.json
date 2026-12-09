@@ -1,0 +1,16 @@
+{
+  "topic": "21",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "inputBytes": 6,
+    "entryNames": [
+      "a.txt",
+      "b.txt",
+      "empty.bin",
+      "manifest.json"
+    ],
+    "compression": "STORE",
+    "repeatBytesEqual": true,
+    "reorderedInputsBytesEqual": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "code": "02",
+  "variant": 2,
+  "params": {
+    "tileSize": 2
+  },
+  "files": [
+    "../../fixtures/02/source.png"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": [
+    "../../fixtures/02/edge-case.png"
+  ]
+}

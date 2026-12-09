@@ -1,0 +1,6 @@
+{"file": "F", "op": "open"}
+{"file": "F", "op": "write"}
+{"file": "F", "op": "close"}
+{"file": "F", "op": "write"}
+{"file": "G", "op": "close"}
+{"file": "H", "op": "open"}

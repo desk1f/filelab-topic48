@@ -1,0 +1,11 @@
+{
+  "code": "14",
+  "variant": 14,
+  "params": {},
+  "files": [
+    "../../fixtures/14/manifest.json",
+    "../../fixtures/14/delivery.zip"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

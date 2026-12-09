@@ -1,0 +1,13 @@
+{
+  "code": "04",
+  "variant": 4,
+  "params": {
+    "atlasWidth": 4
+  },
+  "files": [
+    "../../fixtures/04/wide.png",
+    "../../fixtures/04/next.png"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

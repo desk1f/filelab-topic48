@@ -1,0 +1,10 @@
+{
+  "code": "34",
+  "variant": 34,
+  "params": {},
+  "files": [
+    "../../fixtures/34/sales.csv"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

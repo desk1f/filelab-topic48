@@ -1,0 +1,13 @@
+{
+  "code": "44",
+  "variant": 44,
+  "params": {
+    "windowSeconds": 3,
+    "threshold": 3
+  },
+  "files": [
+    "../../fixtures/44/auth.jsonl"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

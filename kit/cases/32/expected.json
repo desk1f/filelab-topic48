@@ -1,0 +1,17 @@
+{
+  "topic": "32",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "accepted": [
+      {
+        "name": "Person A",
+        "age": 20,
+        "active": true
+      }
+    ],
+    "rejectedRecords": [
+      2
+    ],
+    "invalidField": "age"
+  }
+}

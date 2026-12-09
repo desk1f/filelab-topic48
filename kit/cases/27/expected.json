@@ -1,0 +1,12 @@
+{
+  "topic": "27",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "encoding": "UTF-16LE",
+    "CRLF": 1,
+    "CR": 1,
+    "LF": 0,
+    "normalizedText": "А\nБ\n",
+    "outputBOM": false
+  }
+}

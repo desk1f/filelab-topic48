@@ -1,0 +1,12 @@
+{
+  "code": "35",
+  "variant": 35,
+  "params": {
+    "chunkRows": 2
+  },
+  "files": [
+    "../../fixtures/35/data.csv"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

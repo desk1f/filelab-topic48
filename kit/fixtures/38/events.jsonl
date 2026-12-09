@@ -1,0 +1,4 @@
+{"eventId": "E1", "entity": "A", "op": "create", "expectedVersion": 0, "data": {"x": 1}}
+{"eventId": "E2", "entity": "A", "op": "update", "expectedVersion": 1, "data": {"x": 2}}
+{"eventId": "E3", "entity": "B", "op": "delete", "expectedVersion": 1, "data": null}
+{"eventId": "E2", "entity": "A", "op": "update", "expectedVersion": 1, "data": {"x": 2}}

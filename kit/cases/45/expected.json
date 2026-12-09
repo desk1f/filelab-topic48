@@ -1,0 +1,23 @@
+{
+  "topic": "45",
+  "scope": "Контрольные факты для смысловой проверки; не готовое решение приложения",
+  "facts": {
+    "events": 2,
+    "lineIntervals": [
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "levels": [
+      "ERROR",
+      "INFO"
+    ],
+    "orphanLines": 0,
+    "firstText": "boom\n stack1\n stack2"
+  }
+}

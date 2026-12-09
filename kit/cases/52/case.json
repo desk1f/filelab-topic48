@@ -1,0 +1,12 @@
+{
+  "code": "52",
+  "variant": 52,
+  "params": {},
+  "files": [
+    "../../fixtures/52/puzzle.txt"
+  ],
+  "negativeFiles": [
+    "../../fixtures/52/invalid.txt"
+  ],
+  "additionalFiles": []
+}

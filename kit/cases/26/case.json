@@ -1,0 +1,12 @@
+{
+  "code": "26",
+  "variant": 26,
+  "params": {},
+  "files": [
+    "../../fixtures/26/base.txt",
+    "../../fixtures/26/ours.txt",
+    "../../fixtures/26/theirs.txt"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

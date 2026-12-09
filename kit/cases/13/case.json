@@ -1,0 +1,12 @@
+{
+  "code": "13",
+  "variant": 13,
+  "params": {
+    "windowFrames": 2
+  },
+  "files": [
+    "../../fixtures/13/source.wav"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}

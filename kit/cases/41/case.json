@@ -1,0 +1,10 @@
+{
+  "code": "41",
+  "variant": 41,
+  "params": {},
+  "files": [
+    "../../fixtures/41/http.jsonl"
+  ],
+  "negativeFiles": [],
+  "additionalFiles": []
+}
