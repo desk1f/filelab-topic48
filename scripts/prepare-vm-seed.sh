@@ -35,6 +35,13 @@ autoinstall:
   late-commands:
     - echo 'ops ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/90-ops
     - chmod 440 /target/etc/sudoers.d/90-ops
+    - install -d -m 700 /target/home/ops/.ssh
+    - echo '$PUB' > /target/home/ops/.ssh/authorized_keys
+    - chmod 600 /target/home/ops/.ssh/authorized_keys
+    - chown -R 1000:1000 /target/home/ops/.ssh
+  user-data:
+    ssh_authorized_keys:
+      - $PUB
 EOF
 printf 'instance-id: filelab-seed\nlocal-hostname: filelab\n' > vm/seed/meta-data
 python -I scripts/make-seed-iso.py vm/seed vm/seed.iso
