@@ -327,12 +327,11 @@ test('worker crash: running -> failed/interrupted after child confirmed dead; qu
     assert.ok(pidAlive(childPid));
     await stopProc(h.worker, 'SIGKILL'); // crash: children may be orphaned
     await delay(300);
-    // Platform note: on Windows a forked child dies with the parent (the IPC
-    // pipe closes); on Linux it can survive as an orphan. Recovery must handle
-    // both, so the "orphan still alive" assertion is Linux-only.
-    if (process.platform !== 'win32') {
-      assert.ok(pidAlive(childPid), 'orphan runner must still be alive right after the crash');
-    }
+    // Forked Node children usually die with the parent (IPC channel closure;
+    // under systemd also the control-group kill). Whether a survivor remains
+    // is platform/runtime dependent — recovery must handle both cases, so we
+    // only record it here and assert death after recovery below.
+    const orphanAliveAfterCrash = pidAlive(childPid);
     await h.startWorker({ TEST_JOB_DELAY_MS: '4000', MAX_CONCURRENT_JOBS: '1' });
     const interrupted = await waitState(h.base, j1.body.id, ['failed']);
     assert.equal(interrupted.error.code, 'interrupted');
@@ -341,7 +340,7 @@ test('worker crash: running -> failed/interrupted after child confirmed dead; qu
     // The old child was confirmed dead during recovery.
     const deadline = Date.now() + 5000;
     while (pidAlive(childPid) && Date.now() < deadline) await delay(100);
-    assert.ok(!pidAlive(childPid), 'recovery must terminate the orphaned child');
+    assert.ok(!pidAlive(childPid), `recovery must terminate the old child (aliveAfterCrash=${orphanAliveAfterCrash})`);
     // The queued job continues after recovery.
     const done2 = await waitState(h.base, j2.body.id, ['succeeded']);
     assert.equal(done2.error, null);

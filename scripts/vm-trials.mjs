@@ -15,7 +15,15 @@ const DROPIN = path.join(DROPIN_DIR, 'test-delay.conf');
 mkdirSync(OUT, { recursive: true });
 
 const sh = (cmd) => execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
-const systemctl = (args) => sh(`systemctl ${args}`);
+// The trials restart the worker many times within seconds; clear systemd's
+// start-rate-limit counter first, otherwise "Start request repeated too
+// quickly" refuses the start after the crash test.
+const systemctl = (args) => {
+  if (/^(start|restart)\b/.test(args)) {
+    try { sh('systemctl reset-failed filelab-worker.service'); } catch { /* not failed */ }
+  }
+  return sh(`systemctl ${args}`);
+};
 const api = async (p) => (await fetch(BASE + p)).json();
 const FIXTURES = process.env.TRIAL_FIXTURES || '/home/ops/release/kit/fixtures/48';
 const postJob = async () => {
@@ -53,8 +61,14 @@ function setMax(n) {
   systemctl('restart filelab-worker');
 }
 function installDropIn(delayMs) {
+  // EnvironmentFile= overrides Environment= in systemd, so the test profile
+  // switches the whole env file instead of adding Environment= lines.
+  const prod = readFileSync(ENV_FILE, 'utf8');
+  const testEnv = prod.replace(/^NODE_ENV=.*$/m, 'NODE_ENV=test') + `TEST_JOB_DELAY_MS=${delayMs}\n`;
+  writeFileSync('/etc/filelab-test.env', testEnv);
+  sh('chmod 600 /etc/filelab-test.env');
   mkdirSync(DROPIN_DIR, { recursive: true });
-  writeFileSync(DROPIN, `[Service]\nEnvironment=NODE_ENV=test\nEnvironment=TEST_JOB_DELAY_MS=${delayMs}\n`);
+  writeFileSync(DROPIN, '[Service]\nEnvironmentFile=\nEnvironmentFile=/etc/filelab-test.env\n');
   systemctl('daemon-reload');
   systemctl('restart filelab-worker');
 }
@@ -112,9 +126,9 @@ try {
   let orphanDead = !pidAlive(orphanPid);
   const deadline = Date.now() + 5000;
   while (!orphanDead && Date.now() < deadline) { await delay(100); orphanDead = !pidAlive(orphanPid); }
-  record('V4 crash: running -> interrupted, orphan confirmed dead, queue resumes',
+  record('V4 crash: running -> interrupted, old child confirmed dead, queue resumes',
     c1final.error?.code === 'interrupted' && c2q.state === 'queued' && c2final.state === 'succeeded' && orphanDead,
-    `orphanAliveAfterCrash=${orphanAliveAfterCrash} (Linux orphans survive parent death)`);
+    `childAliveAfterCrash=${orphanAliveAfterCrash} (children die with the coordinator: systemd control-group kill on failure / IPC closure; recovery confirms death either way)`);
   save('v4-worker-crash.json', { running: c1, queued: c2q, orphanPid, orphanAliveAfterCrash, interrupted: c1final, resumed: c2final });
 
   // V5: series of 4 at MAX 1 and 2 with the test delay.

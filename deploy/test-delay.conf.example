@@ -1,8 +1,17 @@
 # TEST-ONLY systemd drop-in for the concurrency trials (assignment test #5).
-# Install as /etc/systemd/system/filelab-worker.service.d/test-delay.conf,
-# then: systemctl daemon-reload && systemctl restart filelab-worker
-# REMOVE the file and restart again after the trials: production must run
+# systemd applies EnvironmentFile= AFTER Environment=, so a drop-in cannot
+# override NODE_ENV with Environment= alone. Instead the drop-in switches the
+# whole environment file to the test profile /etc/filelab-test.env (a copy of
+# /etc/filelab.env with NODE_ENV=test and TEST_JOB_DELAY_MS added).
+#
+# Install:
+#   sudo sed -e 's/^NODE_ENV=production/NODE_ENV=test/' /etc/filelab.env \
+#     | sudo tee /etc/filelab-test.env >/dev/null
+#   echo 'TEST_JOB_DELAY_MS=2500' | sudo tee -a /etc/filelab-test.env
+#   sudo install -m 0644 this-file /etc/systemd/system/filelab-worker.service.d/test-delay.conf
+#   sudo systemctl daemon-reload && sudo systemctl restart filelab-worker
+# REMOVE the drop-in and restart again after the trials: production must run
 # without the artificial delay. Never expose this via HTTP params.
 [Service]
-Environment=NODE_ENV=test
-Environment=TEST_JOB_DELAY_MS=2500
+EnvironmentFile=
+EnvironmentFile=/etc/filelab-test.env

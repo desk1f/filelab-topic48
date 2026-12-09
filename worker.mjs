@@ -8,6 +8,10 @@
 // coordinator instance. The coordinator confirms each old child is dead
 // (SIGTERM, then SIGKILL if needed) and only then marks the job
 // failed/interrupted. Queued jobs are untouched and continue normally.
+// In practice children usually die with the coordinator itself (systemd
+// control-group kill when the unit fails; IPC channel closure for forked
+// Node children), so recovery normally finds them already dead — the
+// kill-and-confirm path covers any survivor.
 //
 // TEST_JOB_DELAY_MS is honoured ONLY outside the production profile
 // (NODE_ENV=production ignores it). It is never settable through HTTP params.

@@ -149,6 +149,10 @@ node scripts/verify-artifacts.mjs report-48-vm kit/cases/48
 [VM]
 
 ```bash
+# тестовый профиль env (EnvironmentFile= в systemd важнее Environment=,
+# поэтому drop-in переключает файл окружения целиком):
+sudo sed -e 's/^NODE_ENV=production/NODE_ENV=test/' /etc/filelab.env | sudo tee /etc/filelab-test.env >/dev/null
+echo 'TEST_JOB_DELAY_MS=2500' | sudo tee -a /etc/filelab-test.env >/dev/null
 sudo install -d /etc/systemd/system/filelab-worker.service.d
 sudo install -m 0644 ~/release/deploy/test-delay.conf.example \
   /etc/systemd/system/filelab-worker.service.d/test-delay.conf

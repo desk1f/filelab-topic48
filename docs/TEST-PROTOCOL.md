@@ -24,7 +24,7 @@ Ubuntu Server 24.04.5 LTS VM (VirtualBox 7.2.4), Node v24.22.2.
 | L11 | тайм-аут: JOB_TIMEOUT_MS=1000 при задержке 5000 | интеграционный | failed/timeout | PASS | tests-local.txt |
 | L12 | остановка worker: API принимает, очередь видна; старт продолжает | интеграционный | queued → succeeded | PASS | tests-local.txt |
 | L13 | перезапуск только API при running | интеграционный | running не прерван, история на месте | PASS | tests-local.txt |
-| L14 | авария worker (SIGKILL) при наблюдавшемся running | интеграционный | failed/interrupted после подтверждения смерти детей; очередь продолжается | PASS (Windows: дети умирают с родителем; Linux-орфаны — V4) | tests-local.txt |
+| L14 | авария worker (SIGKILL) при наблюдавшемся running | интеграционный | failed/interrupted после подтверждения смерти детей; очередь продолжается | PASS (дети умирают вместе с родителем: закрытие IPC; на VM также control-group — V4) | tests-local.txt |
 | L15 | production игнорирует TEST_JOB_DELAY_MS | интеграционный | задержки нет | PASS | tests-local.txt |
 | L16 | UI: выбор файлов, отправка формой, ID, детали, сводка, ссылки, reload, поиск | 7c993cfd-33ba-424e-957f-140788535ea3 | 8/8 браузерных проверок | PASS (Edge headless + CDP) | docs/evidence/ui/ui-browser-check.json, ui-after-browser-flow.png |
 | L17 | path traversal сырыми HTTP-путями, выдача входов/служебных файлов | интеграционный | 404 | PASS | tests-local.txt |
@@ -34,23 +34,27 @@ Ubuntu Server 24.04.5 LTS VM (VirtualBox 7.2.4), Node v24.22.2.
 startedAt−createdAt; обработка = finishedAt−startedAt; общее =
 finishedAt−createdAt. Полные таблицы и сэмплы состояний — в evidence-файлах.
 
-## Испытания на Ubuntu VM (2026-12-10, версия 1.0.0)
+## Испытания на Ubuntu VM (2026-12-09/10 UTC, версия 1.0.0)
 
-Заполняются фактическими результатами после развёртывания; строки ниже
-помечены по мере выполнения.
+Выполнены после развёртывания install.sh; V9/V10 remain NOT VERIFIED по
+инфраструктурным причинам (см. строки).
 
 | № | Испытание | Ожидание | Факт | Свидетельство |
 |---|---|---|---|---|
-| V1 | check-http через nginx VM + смысловая сверка | transport passed + факты expected.json | NOT VERIFIED (развёртывание выполняется) | — |
-| V2 | перезапуск только API | данные и worker сохраняются | NOT VERIFIED | — |
-| V3 | остановка worker → очередь → старт | API принимает, queued видны, продолжить | NOT VERIFIED | — |
-| V4 | авария worker при running (Linux-орфаны) | failed/interrupted, очередь продолжается | NOT VERIFIED | — |
-| V5 | серии 1 и 2 на VM с тестовой задержкой | max running 1 и 2 | NOT VERIFIED | — |
-| V6 | выход из SSH | сервисы работают | NOT VERIFIED | — |
-| V7 | reboot ОС | службы, сайт, SSH, история восстановлены | NOT VERIFIED | — |
-| V8 | audit-linux.sh под root | права, пользователь, порты, VERSION=health | NOT VERIFIED | — |
+| V1 | check-http через nginx VM (127.0.0.1:8080) + смысловая сверка | transport passed + факты expected.json | PASS: transport_passed_semantic_review_required + 13/13 | report-48-vm/report.json, semantic-verification.json |
+| V2 | перезапуск только API при running (задержка 3000) | данные и worker сохраняются | PASS: mid=running, затем succeeded | docs/evidence/vm/v2-api-restart.json |
+| V3 | остановка worker → очередь → старт | API принимает, queued видны, продолжить | PASS | docs/evidence/vm/v3-worker-stop.json |
+| V4 | авария worker (SIGKILL main) при наблюдавшемся running | failed/interrupted после подтверждения смерти ребёнка; очередь продолжается | PASS: interrupted, ребёнок 4568 мёртв, queued→succeeded; дети умирают вместе с координатором (control-group/IPC), восстановление подтверждает смерть | docs/evidence/vm/v4-worker-crash.json |
+| V5 | серии 4 заданий на VM, лимиты 1 и 2, задержка 2500 (тестовый профиль через /etc/filelab-test.env) | max running 1 и 2 | PASS: observedMaxRunning 1 и 2, все succeeded | docs/evidence/vm/v5-series-max1.json, v5-series-max2.json |
+| V6 | выход из SSH | сервисы работают | PASS: health ok после завершения SSH-сессий | журнал испытаний, curl 8080 |
+| V7 | reboot ОС | службы, сайт, SSH, история восстановлены | PASS: boot -1/0 в journalctl, units enabled, 33 задания в истории, health ok, SSH работает (ssh.socket enabled, ssh.service disabled-but-triggered) | вывод uptime/is-enabled/jobs после reboot |
+| V8 | audit-linux.sh под root | права, пользователь, порты, VERSION=health | PASS: User=filelab обеих служб, /opt root:root, /var/lib filelab:filelab 0750, Node 127.0.0.1:3000, nginx :80, VERSION 1.0.0 = health | docs/evidence/audit-linux-vm.txt |
 | V9 | доступ к сайту и SSH с компьютера проверяющего | внешний адрес | NOT VERIFIED: внешний доступ не настроен (решение пользователя: роутер/VPN/публичный IP); 127.0.0.1 и NAT-адрес не считаются | docs/DEPLOY.md §8 |
 | V10 | root SSH для преподавателя | вход под root | NOT VERIFIED: требуется явное подтверждение пользователя на изменение SSH; инструкция готова | docs/DEPLOY.md §7 |
+
+Разборы заданий с журналами на VM: `docs/evidence/walkthrough-vm.md`
+(успешное bc9bc653…, неуспешное 4bf0777a…); локальные разборы:
+`docs/evidence/walkthrough-local.md`.
 
 ## Разборы заданий с журналами
 

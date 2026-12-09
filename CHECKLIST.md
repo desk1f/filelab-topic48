@@ -54,16 +54,16 @@
 - [x] Ошибочные входы через HTTP: 400/413/failed (docs/evidence/http-errors.json, 11/11 PASS)
 - [x] npm test исправлен на glob tests/*.test.mjs (иначе runner подхватывал scripts/*-test.mjs как тест и заводил второй координатор)
 
-## Этап 5 — Linux-развёртывание [~] с 2026-12-10
+## Этап 5 — Linux-развёртывание [x] 2026-12-10 (SSH root и внешний доступ — блокеры [!] ниже)
 - [x] Ubuntu Server 24.04.5 LTS VM: ISO скачан с releases.ubuntu.com, SHA256 сверен с официальным SHA256SUMS; VM FileLab-Ubuntu-2404 (2 vCPU/4096 MiB/25 GiB, NAT, пробросы только 127.0.0.1: 2222→22, 8080→80); autoinstall seed (CIDATA), ключ vm/keys (не в репо); установка запущена headless
-- [ ] Node 24 LTS на VM (руководство фиксирует v24.22.2), nginx, openssh, sqlite3
-- [ ] Пользователь filelab; /opt/filelab (root, без записи для filelab), /var/www/filelab, /var/lib/filelab, /etc/filelab.env
-- [ ] deploy/: filelab-api.service, filelab-worker.service, filelab.nginx, env-пример, install.sh с явными путями и проверками, VERSION
-- [ ] enable+start, journalctl, проверка после выхода из SSH
-- [ ] Испытания на VM: перезапуск API отдельно; stop worker → очередь → start; авария worker (running наблюдался) → interrupted; reboot → всё восстановилось
-- [ ] audit-linux.sh под root (фактический вывод)
-- [ ] SSH root для преподавателя: только с согласования пользователя (passwd root / sshd_config.d, sshd -t)
-- [ ] [!] Внешний доступ преподавателя (VPN/Tailscale/проброс роутера) — решение пользователя; 127.0.0.1 и 10.0.2.15 не считаются
+- [x] Node v24.22.2 на VM (tarball nodejs.org, SHASUMS256 сверен), nginx, openssh; персистентный journal
+- [x] Пользователь filelab; /opt/filelab root:root без записи для filelab (проверено su от filelab), /var/www/filelab, /var/lib/filelab 0750, /etc/filelab.env 0600
+- [x] deploy/: units, nginx, env-пример, test-delay drop-in (EnvironmentFile-переключение), install.sh идемпотентный с проверками, VERSION=1.0.0=health
+- [x] enable+start, journalctl, проверка после выхода из SSH (V6 PASS)
+- [x] Испытания на VM: V2 перезапуск API отдельно; V3 stop worker → очередь → start; V4 авария (running наблюдался) → interrupted; V5 серии 1/2; V7 reboot → всё восстановилось (33 задания, units enabled, ssh.socket)
+- [x] audit-linux.sh под root: docs/evidence/audit-linux-vm.txt (User=filelab, порты, VERSION=health, журнал непуст)
+- [!] SSH root для преподавателя: только с согласования пользователя (инструкция docs/DEPLOY.md §7 готова, sshd -t описан) — НЕ выполнялось
+- [!] Внешний доступ преподавателя (VPN/Tailscale/проброс роутера) — решение пользователя; 127.0.0.1 и 10.0.2.15 не считаются — НЕ настроено
 
 ## Этап 6 — документация и комплект сдачи [~]
 - [x] README: устройство системы; развёртывание с чистой ОС; эксплуатация и диагностика; выполненные испытания (4 раздела)
