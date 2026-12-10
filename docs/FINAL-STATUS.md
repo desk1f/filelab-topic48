@@ -100,8 +100,8 @@ PASS, в журнале worker_recovery_done {recovered:1, unconfirmed:0}; audit
 
 ## Внешний доступ (2026-12-10, план утверждён пользователем)
 
-Диагностика OpenWrt (read-only, роутер не изменялся): Xiaomi AX3000T, 25.12.5;
-WAN WAN_CGNAT_IP/24 за NAT провайдера, IPv6 нет; проброс портов не дал бы
+Диагностика домашнего маршрутизатора за NAT провайдера (read-only, роутер
+не изменялся): WAN WAN_CGNAT_IP/24, IPv6 нет; проброс портов не дал бы
 внешнего доступа. Реализовано: Tailscale 1.106.4 только на VM, узел filelab-48
 = VM_TAILSCALE_IP, tailscaled enabled. Сайт (200) и SSH-порт проверены с самой
 VM через tailnet — это НЕ внешняя проверка. Доступ преподавателя — node
