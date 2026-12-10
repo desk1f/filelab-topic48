@@ -1,0 +1,103 @@
+{
+  "startedAt": "2026-12-10T08:34:25.378Z",
+  "origin": "http://127.0.0.1:8080",
+  "case": "48",
+  "checks": [
+    "health.status is ok",
+    "version is present",
+    "server is not the infrastructure demonstration",
+    "health.topic matches the case",
+    "case has 1..10 files",
+    "input total is within the teaching limit",
+    "job id is a safe nonempty string",
+    "POST returns an accepted state",
+    "GET returns the requested job id",
+    "job completed successfully",
+    "successful job has null error",
+    "createdAt is a timestamp",
+    "startedAt is a timestamp",
+    "finishedAt is a timestamp",
+    "job timestamps are ordered",
+    "results contains 1..100 artifacts",
+    "artifact 1 size matches",
+    "artifact 2 size matches",
+    "artifact 3 size matches",
+    "job listing respects its contract"
+  ],
+  "downloads": [
+    {
+      "serverName": "users-anon.csv",
+      "localName": "artifact-001.csv",
+      "size": 40,
+      "sha256": "ed70bbe585ada1ba2eed1fa32dcc0a21efc1d514b1ea82a6a6f2ae441be9a571"
+    },
+    {
+      "serverName": "orders-anon.csv",
+      "localName": "artifact-002.csv",
+      "size": 46,
+      "sha256": "64e7bb0df62517e07a01070aea5470565288202b3191cfdd76a1f2316036347a"
+    },
+    {
+      "serverName": "report.json",
+      "localName": "artifact-003.json",
+      "size": 122,
+      "sha256": "aa0938596653269dbf3365be973030cdaf50567c1f9a48f1fe76046737b13326"
+    }
+  ],
+  "outcome": "transport_passed_semantic_review_required",
+  "health": {
+    "status": "ok",
+    "version": "1.0.0",
+    "topic": "48",
+    "pid": 3999
+  },
+  "jobId": "1eb2c7eb-176b-4933-9b17-be86600c58b6",
+  "observedStates": [
+    {
+      "time": "2026-12-10T08:34:25.420Z",
+      "state": "queued"
+    },
+    {
+      "time": "2026-12-10T08:34:26.425Z",
+      "state": "succeeded"
+    }
+  ],
+  "job": {
+    "id": "1eb2c7eb-176b-4933-9b17-be86600c58b6",
+    "state": "succeeded",
+    "createdAt": "2026-12-10T08:34:24.027Z",
+    "startedAt": "2026-12-10T08:34:24.038Z",
+    "finishedAt": "2026-12-10T08:34:24.082Z",
+    "error": null,
+    "results": [
+      {
+        "name": "users-anon.csv",
+        "size": 40,
+        "url": "/api/jobs/1eb2c7eb-176b-4933-9b17-be86600c58b6/results/users-anon.csv"
+      },
+      {
+        "name": "orders-anon.csv",
+        "size": 46,
+        "url": "/api/jobs/1eb2c7eb-176b-4933-9b17-be86600c58b6/results/orders-anon.csv"
+      },
+      {
+        "name": "report.json",
+        "size": 122,
+        "url": "/api/jobs/1eb2c7eb-176b-4933-9b17-be86600c58b6/results/report.json",
+        "summary": {
+          "users": 2,
+          "orders": 3,
+          "ordersPerUser": [
+            2,
+            1
+          ],
+          "ordersPerUserPreserved": true
+        }
+      }
+    ],
+    "inputCount": 2,
+    "inputBytes": 87
+  },
+  "note": "Downloaded files are untrusted data. Compare their contents with expected.json. This report does not check Linux setup, recovery or algorithm correctness.",
+  "finishedAt": "2026-12-10T08:34:26.444Z"
+}

@@ -1,0 +1,243 @@
+{
+  "probedAt": "2026-12-10T08:36:58.278Z",
+  "base": "http://127.0.0.1:8080",
+  "jobId": "0ec02094-9579-4916-b12f-ca4157bcf1f0",
+  "results": [
+    {
+      "name": "static page served",
+      "path": "/",
+      "expected": [
+        200
+      ],
+      "got": 200,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "health ok",
+      "path": "/api/health",
+      "expected": [
+        200
+      ],
+      "got": 200,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "index.html served",
+      "path": "/index.html",
+      "expected": [
+        200
+      ],
+      "got": 200,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": ".env not served",
+      "path": "/.env",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": ".git/config not served",
+      "path": "/.git/config",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "package.json not served",
+      "path": "/package.json",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "package-lock.json not served",
+      "path": "/package-lock.json",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "server.mjs not served",
+      "path": "/server.mjs",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "worker.mjs not served",
+      "path": "/worker.mjs",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "src/db.mjs not served",
+      "path": "/src/db.mjs",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "node_modules not served",
+      "path": "/node_modules/express/package.json",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "sqlite by name not served",
+      "path": "/filelab.sqlite",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "sqlite by path not served",
+      "path": "/var/lib/filelab/filelab.sqlite",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "env example not served",
+      "path": "/deploy/filelab.env.example",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "nginx_status not exposed",
+      "path": "/nginx_status",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "api root not listed",
+      "path": "/api/",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "unknown job result 404",
+      "path": "/api/jobs/does-not-exist/results/users-anon.csv",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "results dir not listed",
+      "path": "/api/jobs/0ec02094-9579-4916-b12f-ca4157bcf1f0/results/",
+      "expected": [
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "encoded traversal out of results",
+      "path": "/api/jobs/0ec02094-9579-4916-b12f-ca4157bcf1f0/results/..%2f..%2f..%2f..%2fetc%2fpasswd",
+      "expected": [
+        400,
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "encoded traversal out of jobs",
+      "path": "/api/jobs/..%2f..%2f..%2fetc%2fpasswd",
+      "expected": [
+        400,
+        404
+      ],
+      "got": 400,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "dot-segment traversal",
+      "path": "/api/jobs/0ec02094-9579-4916-b12f-ca4157bcf1f0/results/%2e%2e/%2e%2e/%2e%2e/etc/passwd",
+      "expected": [
+        400,
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "double-slash traversal",
+      "path": "/api/jobs/0ec02094-9579-4916-b12f-ca4157bcf1f0/results/....//....//etc/passwd",
+      "expected": [
+        400,
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    },
+    {
+      "name": "absolute path injection",
+      "path": "/api/jobs/0ec02094-9579-4916-b12f-ca4157bcf1f0/results/%2fetc%2fpasswd",
+      "expected": [
+        400,
+        404
+      ],
+      "got": 404,
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "ok": true
+    }
+  ],
+  "outcome": "passed"
+}

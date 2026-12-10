@@ -1,0 +1,11 @@
+## ops SSH after reboot
+ops
+ 08:47:54 up 1 min,  1 user,  load average: 0.31, 0.20, 0.08
+## root SSH with lab key (existing provisioned key, NOT teacher key)
+Please login as the user "NONE" rather than the user "root".
+
+## job history after reboot
+jobs in history: 64
+states: {"succeeded":56,"failed":8}
+## sqlite integrity after reboot
+{"integrity_check":"ok"}

@@ -1,0 +1,18 @@
+Read-only OpenWrt diagnostics comparison (router unchanged check)
+date: 2026-12-10T08:59:12Z
+baseline: var/openwrt-diag-output.txt (2026-12-10, before Tailscale work)
+repeat:   var/openwrt-diag-output-2.txt (2026-12-10, pre-invitation acceptance)
+both runs: ssh root@ROUTER_LAN_IP, read-only script var/openwrt-diag.sh, no changes
+
+SAME firewall uci
+SAME dropbear uci
+SAME network uci (filtered)
+SAME dhcp uci
+SAME config files present
+SAME ipv4 interfaces
+SAME routes
+SAME forwarding
+SAME vpn processes and dirs
+SAME nft ruleset (traffic counters ignored — they grow naturally)
+
+RESULT: PASS — configuration identical; no tailscale/wireguard/openvpn on router; no new port forwards.

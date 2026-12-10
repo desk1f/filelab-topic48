@@ -48,9 +48,9 @@ finishedAt−createdAt. Полные таблицы и сэмплы состоя
 | V4 | авария worker (SIGKILL main) при наблюдавшемся running | failed/interrupted после подтверждения смерти ребёнка; очередь продолжается | PASS: interrupted, ребёнок мёртв (orphanAliveAfterCrash=false; PID — в json), queued→succeeded; дети умирают вместе с координатором (control-group/IPC), восстановление подтверждает смерть с identity-проверкой PID | docs/evidence/vm/v4-worker-crash.json |
 | V5 | серии 4 заданий на VM, лимиты 1 и 2, задержка 2500 (тестовый профиль через /etc/filelab-test.env) | max running 1 и 2 | PASS: observedMaxRunning 1 и 2, все succeeded | docs/evidence/vm/v5-series-max1.json, v5-series-max2.json |
 | V6 | выход из SSH | сервисы работают | PASS: health ok после завершения SSH-сессий | журнал испытаний, curl 8080 |
-| V7 | reboot ОС | службы, сайт, SSH, история восстановлены | PASS: boot -1/0 в journalctl, units enabled, 33 задания в истории, health ok, SSH работает (ssh.socket enabled, ssh.service disabled-but-triggered) | вывод uptime/is-enabled/jobs после reboot |
+| V7 | reboot ОС | службы, сайт, SSH, история восстановлены | PASS: boot -1/0 в journalctl, units enabled, 33 задания в истории, health ok, SSH работает (ssh.socket enabled, ssh.service disabled-but-triggered). Повторно 2026-12-10 после Tailscale: VM вернулась через 19 с, 5 служб active/enabled (включая tailscaled), IP VM_TAILSCALE_IP сохранён, история 64 задания, integrity_check=ok, сайт/health 200 | вывод uptime/is-enabled/jobs после reboot; docs/evidence/pre-invitation/reboot-check.txt, post-reboot-ssh.txt |
 | V8 | audit-linux.sh под root | права, пользователь, порты, VERSION=health | PASS: User=filelab обеих служб, /opt root:root, /var/lib filelab:filelab 0750, Node 127.0.0.1:3000, nginx :80, VERSION 1.0.0 = health | docs/evidence/audit-linux-vm.txt |
-| V9 | доступ к сайту и SSH с компьютера проверяющего | внешний адрес | NOT VERIFIED (настроено, внешняя проверка ожидается): Tailscale на VM, узел filelab-48 = VM_TAILSCALE_IP; с самой VM сайт 200 и TCP 22 доступны (не внешняя проверка); приглашение преподавателю ещё не принято | docs/DEPLOY.md §8 |
+| V9 | доступ к сайту и SSH с компьютера проверяющего | внешний адрес | NOT VERIFIED (настроено, внешняя проверка ожидается): Tailscale на VM, узел filelab-48 = VM_TAILSCALE_IP; с самой VM сайт 200 и TCP 22 доступны (не внешняя проверка); приглашение преподавателю отложено до предварительной приёмки; инструкция проверки с телефона через мобильный интернет — docs/PRE-INVITATION-CHECK.md §15 | docs/DEPLOY.md §8, docs/PRE-INVITATION-CHECK.md |
 | V10 | root SSH для преподавателя | вход под root | NOT VERIFIED: требуется явное подтверждение пользователя на изменение SSH; инструкция готова | docs/DEPLOY.md §7 |
 
 После независимого аудита (этап 7) VM-испытания V2–V5 перезапущены на обновлённом
@@ -65,6 +65,17 @@ VM — transport_passed_semantic_review_required + 13/13; V2–V5 перезап
 все PASS (в журнале worker_recovery_done {recovered:1, unconfirmed:0});
 audit-linux.sh под root — OK; sha256 12 установленных файлов совпали с Git;
 чистая npm ci на Node v24.22.2 — OK (75 пакетов).
+
+Предварительная приёмка перед приглашением преподавателя (2026-12-10,
+docs/PRE-INVITATION-CHECK.md): аудит VM (audit-linux.sh + nginx -t, sshd -T,
+права, SQLite integrity, Tailscale prefs) — PASS; браузерный UI-прогон через
+nginx 8/8 (задание c42bfa1b-ba53-4758-9e24-bd9e86496667); check-http + сверка
+13/13 (задание 1eb2c7eb-176b-4933-9b17-be86600c58b6, три результата скачаны);
+негативные сценарии 11/11; HTTP-безопасность 23/23
+(scripts/http-security-probe.mjs); reboot PASS; npm test 39/39; kit 100/100;
+sha256 14 установленных файлов = Git HEAD. Свидетельства:
+docs/evidence/pre-invitation/. Внешняя проверка с другого устройства (V9) и
+root SSH преподавателя (V10) остаются NOT VERIFIED.
 
 Разборы заданий с журналами на VM: `docs/evidence/walkthrough-vm.md`
 (успешное bc9bc653…, неуспешное 4bf0777a…); локальные разборы:

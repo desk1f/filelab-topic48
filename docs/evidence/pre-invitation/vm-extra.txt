@@ -1,0 +1,95 @@
+
+## nginx config test
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+## effective nginx site
+server {
+    listen 80 default_server;
+    server_name _;
+    root /var/www/filelab;
+    index index.html;
+    client_max_body_size 64m;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_read_timeout 180s;
+        proxy_send_timeout 180s;
+    }
+}
+
+## sshd effective settings
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+permitemptypasswords no
+
+## service user privileges
+uid=999(filelab) gid=988(filelab) groups=988(filelab)
+User filelab is not allowed to run sudo on filelab.
+
+## ownership and modes
+600 root:root /etc/filelab.env
+755 root:root /opt/filelab
+755 root:root /var/www/filelab
+750 filelab:filelab /var/lib/filelab
+640 filelab:filelab /var/lib/filelab/filelab.sqlite
+750 filelab:filelab /var/lib/filelab/jobs
+750 filelab:filelab /var/lib/filelab/tmp
+total 2520
+drwxr-x---  4 filelab filelab    4096 Dec  9 22:55 .
+drwxr-xr-x 47 root    root       4096 Dec 10 08:13 ..
+-rw-r-----  1 filelab filelab    4096 Dec  9 22:55 filelab.sqlite
+-rw-r-----  1 filelab filelab   32768 Dec 10 08:35 filelab.sqlite-shm
+-rw-r-----  1 filelab filelab 2521472 Dec 10 08:35 filelab.sqlite-wal
+drwxr-x--- 66 filelab filelab    4096 Dec 10 08:35 jobs
+drwxr-x---  2 filelab filelab    4096 Dec 10 08:35 tmp
+
+## sqlite integrity (read-only)
+integrity: {"integrity_check":"ok"}
+journal_mode: {"journal_mode":"wal"}
+jobs: {"c":64}
+states: [{"state":"failed","c":8},{"state":"succeeded","c":56}]
+
+## installed file hashes
+7f8eaaca1c3116f8dde2c8fd937b2844f7219817861f0cef51fd35098cbf4311  /opt/filelab/server.mjs
+054cbba72909e09a4be5bb25376e0885352934b4850729b2e60b8dfff3f7a9e5  /opt/filelab/worker.mjs
+59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03  /opt/filelab/VERSION
+7dab20a6f09e99855b2b0b0dcff68bbd60b9d3c93f98b2c32ecbf00d29a4d23c  /opt/filelab/package.json
+69af9a4762780da5e428f8d39b09d7d0edee9d9927bd9a41108f5b998fac0fa9  /opt/filelab/package-lock.json
+c37dd06fb7d9fe0d4765347524028f172def4ef1639e8a50ceac1fb5c0f4b513  /opt/filelab/src/anonymize48.mjs
+d9d01fe8f818a553b47c619b679305dd9d7444ba28b1901a7cc2c7969f8b8b4f  /opt/filelab/src/db.mjs
+20ae84316a06461c1f97e7e77d61d3fabd0da9107dbc45478bc0aa0f61dcf677  /opt/filelab/src/job-runner.mjs
+d1f53b78e6d5c6efd38fbddf3744da2faec0166b13d4127cd8eb5fa57656b7e3  /opt/filelab/src/job-store.mjs
+13c5301bee4356e1694511b5f1a5328537dbb4d8f59d913b68707c9d79d30871  /opt/filelab/src/log.mjs
+57927212aeb78a248fc8ce11303c3d9e16fd96b9b98ede06253b2faa5c956feb  /opt/filelab/src/recovery.mjs
+e80b88f81ec7cb5d5b64345fc44e30ae2044ddf5283ae3a635e398f69c7133bb  /var/www/filelab/app.js
+56df69f18f6eb3a7ccb2c02af7269824cdd0e3710a9e849b1729697bd717804e  /var/www/filelab/index.html
+ebbed40ab3b5b2c933afeb8ef44cdb13d391f6ee848c80cd10aad5bbf36609ea  /var/www/filelab/style.css
+
+## env file key names only (values never printed)
+NODE_ENV
+HOST
+PORT
+DATA_DIR
+MAX_CONCURRENT_JOBS
+JOB_TIMEOUT_MS
+
+## tailscale
+1.106.4
+enabled
+Self: filelab-48.TAILNET_DNS. VM_TAILSCALE_IP,VM_TAILSCALE_IPV6
+Peer count: 0
+ExitNode: none
+Health: []
+
+## scope
+Read-only: no settings changed, no restarts, secret values and private keys not printed.

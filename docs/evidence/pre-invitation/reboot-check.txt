@@ -1,0 +1,38 @@
+reboot check started 2026-12-10T08:46:14.390Z
+pre-reboot: 08:46:13 up  9:42,  1 user,  load average: 0.00, 0.00, 0.00
+reboot issued (connection drop expected): ok=true 
+VM back after 19s: 08:46:32 up 0 min,  1 user,  load average: 1.18, 0.26, 0.09
+## uptime
+ 08:46:40 up 0 min,  1 user,  load average: 1.08, 0.26, 0.08
+## is-active
+active
+active
+active
+active
+active
+## is-enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+## tailscale
+VM_TAILSCALE_IP  filelab-48  TAILNET_ACCOUNT  linux  -  
+VM_TAILSCALE_IP
+## health via nginx on VM
+{"status":"ok","version":"1.0.0","topic":"48","pid":587}
+## worker journal
+Stopped filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+filelab-worker.service: Consumed 4.273s CPU time, 33.6M memory peak, 0B memory swap peak.
+Started filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+{"time":"2026-12-10T08:46:26.970Z","event":"worker_started","pid":588,"maxConcurrentJobs":1,"jobTimeoutMs":120000,"testDelayMs":0,"production":true,"dataDir":"/var/lib/filelab"}
+## failed units
+UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+## from host via NAT forward 127.0.0.1:8080
+health: HTTP 200 {"status":"ok","version":"1.0.0","topic":"48","pid":587}
+page: HTTP 200 FileLab=true
+RESULT: PASS (active=true enabled=true tailscale=true health=true page=true)
+finished 2026-12-10T08:46:42.074Z

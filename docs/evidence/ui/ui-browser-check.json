@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-09T21:57:11.192Z",
-  "base": "http://127.0.0.1:3000",
+  "startedAt": "2026-12-10T08:35:47.641Z",
+  "base": "http://127.0.0.1:8080",
   "checks": [
     {
       "name": "page loads and health line shows ok",
@@ -14,7 +14,7 @@
     {
       "name": "form submit accepted, ID shown",
       "ok": true,
-      "detail": "Задание принято: 7c993cfd-33ba-424e-957f-140788535ea3 (состояние: в очереди)."
+      "detail": "Задание принято: c42bfa1b-ba53-4758-9e24-bd9e86496667 (состояние: в очереди)."
     },
     {
       "name": "browser-submitted job succeeded",
@@ -28,20 +28,20 @@
     {
       "name": "result links point at this job",
       "ok": true,
-      "detail": "[\"/api/jobs/7c993cfd-33ba-424e-957f-140788535ea3/results/users-anon.csv\",\"/api/jobs/7c993cfd-33ba-424e-957f-140788535ea3/results/orders-anon.csv\",\"/api/jobs/7c993cfd-33ba-424e-957f-140788535ea3/results/report.json\"]"
+      "detail": "[\"/api/jobs/c42bfa1b-ba53-4758-9e24-bd9e86496667/results/users-anon.csv\",\"/api/jobs/c42bfa1b-ba53-4758-9e24-bd9e86496667/results/orders-anon.csv\",\"/api/jobs/c42bfa1b-ba53-4758-9e24-bd9e86496667/results/report.json\"]"
     },
     {
       "name": "history restored after reload",
       "ok": true,
-      "detail": "4 jobs rendered"
+      "detail": "64 jobs rendered"
     },
     {
       "name": "search filters by state",
       "ok": true,
-      "detail": "[\"ошибка\"]"
+      "detail": "[\"ошибка\",\"ошибка\",\"ошибка\",\"ошибка\",\"ошибка\",\"ошибка\",\"ошибка\",\"ошибка\"]"
     }
   ],
-  "jobId": "7c993cfd-33ba-424e-957f-140788535ea3",
-  "finishedAt": "2026-12-09T21:57:14.200Z",
+  "jobId": "c42bfa1b-ba53-4758-9e24-bd9e86496667",
+  "finishedAt": "2026-12-10T08:35:50.997Z",
   "outcome": "passed"
 }

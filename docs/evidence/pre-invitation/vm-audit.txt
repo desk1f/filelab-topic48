@@ -1,0 +1,323 @@
+
+## Time and account
+2026-12-10T08:31:30Z
+uid=0(root) gid=0(root) groups=0(root)
+
+## OS and runtime
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+x86_64
+v24.22.2
+
+## Paths and version
+drwxr-xr-x 4 root    root    4096 Dec 10 07:31 /opt/filelab
+drwxr-x--- 4 filelab filelab 4096 Dec  9 22:55 /var/lib/filelab
+drwxr-xr-x 2 root    root    4096 Dec 10 07:31 /var/www/filelab
+1.0.0
+/opt/filelab/server.mjs readable=yes writable=yes
+/opt/filelab/worker.mjs readable=yes writable=yes
+/var/lib/filelab readable=yes writable=yes
+7f8eaaca1c3116f8dde2c8fd937b2844f7219817861f0cef51fd35098cbf4311  /opt/filelab/server.mjs
+054cbba72909e09a4be5bb25376e0885352934b4850729b2e60b8dfff3f7a9e5  /opt/filelab/worker.mjs
+
+## Service effective properties
+
+-- filelab-api --
+Restart=on-failure
+MainPID=3999
+ExecStart={ path=/usr/local/bin/node ; argv[]=/usr/local/bin/node /opt/filelab/server.mjs ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+UMask=0027
+WorkingDirectory=/opt/filelab
+User=filelab
+Group=filelab
+KillMode=control-group
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/filelab-api.service
+UnitFileState=enabled
+
+-- filelab-worker --
+Restart=on-failure
+MainPID=4740
+ExecStart={ path=/usr/local/bin/node ; argv[]=/usr/local/bin/node /opt/filelab/worker.mjs ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+UMask=0027
+WorkingDirectory=/opt/filelab
+User=filelab
+Group=filelab
+KillMode=control-group
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/filelab-worker.service
+UnitFileState=enabled
+
+-- nginx --
+Restart=no
+MainPID=820
+ExecStart={ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+UMask=0022
+WorkingDirectory=
+User=
+Group=
+KillMode=mixed
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/nginx.service
+UnitFileState=enabled
+
+-- ssh --
+Restart=on-failure
+MainPID=819
+ExecStart={ path=/usr/sbin/sshd ; argv[]=/usr/sbin/sshd -D $SSHD_OPTS ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+UMask=0022
+WorkingDirectory=
+User=
+Group=
+KillMode=process
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/ssh.service
+UnitFileState=disabled
+
+## SSH socket activation
+Listen=0.0.0.0:22 (Stream)
+Listen=[::]:22 (Stream)
+Triggers=ssh.service
+LoadState=loaded
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+A disabled ssh.service can be started by an enabled ssh.socket. Judge boot availability from both units and an actual connection after reboot.
+
+## Process identities
+USER         PID    PPID COMMAND
+root           1       0 systemd
+root           2       0 kthreadd
+root           3       2 pool_workqueue_release
+root           4       2 kworker/R-rcu_g
+root           5       2 kworker/R-rcu_p
+root           6       2 kworker/R-slub_
+root           7       2 kworker/R-netns
+root          12       2 kworker/R-mm_pe
+root          13       2 rcu_tasks_kthread
+root          14       2 rcu_tasks_rude_kthread
+root          15       2 rcu_tasks_trace_kthread
+root          16       2 ksoftirqd/0
+root          17       2 rcu_preempt
+root          18       2 migration/0
+root          19       2 idle_inject/0
+root          20       2 cpuhp/0
+root          21       2 cpuhp/1
+root          22       2 idle_inject/1
+root          23       2 migration/1
+root          24       2 ksoftirqd/1
+root          27       2 kdevtmpfs
+root          28       2 kworker/R-inet_
+root          29       2 kauditd
+root          30       2 khungtaskd
+root          32       2 oom_reaper
+root          34       2 kworker/R-write
+root          35       2 kcompactd0
+root          36       2 ksmd
+root          38       2 khugepaged
+root          39       2 kworker/R-kinte
+root          40       2 kworker/R-kbloc
+root          41       2 kworker/R-blkcg
+root          42       2 irq/9-acpi
+root          43       2 kworker/R-tpm_d
+root          44       2 kworker/R-ata_s
+root          45       2 kworker/R-md
+root          46       2 kworker/R-md_bi
+root          47       2 kworker/R-edac-
+root          48       2 kworker/R-devfr
+root          49       2 watchdogd
+root          50       2 kworker/R-quota
+root          51       2 kworker/1:1H-kblockd
+root          52       2 kswapd0
+root          53       2 ecryptfs-kthread
+root          54       2 kworker/R-kthro
+root          55       2 kworker/R-acpi_
+root          56       2 scsi_eh_0
+root          57       2 kworker/R-scsi_
+root          58       2 scsi_eh_1
+root          59       2 kworker/R-scsi_
+root          62       2 kworker/R-mld
+root          63       2 kworker/0:1H-kblockd
+root          64       2 kworker/R-ipv6_
+root          71       2 kworker/R-kstrp
+root          73       2 kworker/u5:0
+root          78       2 kworker/R-crypt
+root          89       2 kworker/R-charg
+root         162       2 scsi_eh_2
+root         163       2 kworker/R-scsi_
+root         164       2 scsi_eh_3
+root         165       2 kworker/R-scsi_
+root         168       2 kworker/R-ttm
+root         199       2 kworker/R-raid5
+root         222       2 kworker/0:0H-kblockd
+root         240       2 jbd2/sda2-8
+root         241       2 kworker/R-ext4-
+root         306       1 systemd-journal
+root         349       2 kworker/R-kmpat
+root         350       2 kworker/R-kmpat
+root         359       1 multipathd
+root         396       1 systemd-udevd
+root         458       2 psimon
+systemd+     461       1 systemd-resolve
+systemd+     472       1 systemd-timesyn
+systemd+     496       1 systemd-network
+message+     579       1 dbus-daemon
+root         587       2 kworker/R-cfg80
+polkitd      594       1 polkitd
+root         604       1 systemd-logind
+root         607       1 udisksd
+syslog       616       1 rsyslogd
+root         636       1 unattended-upgr
+root         657       1 ModemManager
+root         673       2 kworker/1:2H
+root         809       1 cron
+root         819       1 sshd
+root         820       1 nginx
+root         830       1 agetty
+root        2693       1 fwupd
+root        2699       1 upowerd
+root        2979       2 kworker/R-tls-s
+www-data    3732     820 nginx
+www-data    3733     820 nginx
+filelab     3999       1 MainThread
+filelab     4740       1 MainThread
+root        5344       2 kworker/u4:2-events_power_efficient
+root        5349       2 kworker/u4:3-events_power_efficient
+root        5353       2 kworker/1:1-cgroup_release
+root        5361       2 kworker/0:1-events
+root        5362       2 kworker/0:3-cgroup_release
+root        5890       1 tailscaled
+root        6051       2 kworker/u4:1-flush-8:0
+root        6092       2 kworker/1:0-events
+root        6423       2 kworker/u4:4-events_power_efficient
+root        6434       2 kworker/0:0
+root        6435       2 kworker/0:2-cgroup_free
+root        6509       2 kworker/1:2
+root        6519     819 sshd
+root        6522       2 psimon
+ops         6524       1 systemd
+ops         6525    6524 (sd-pam)
+ops         6591    6519 sshd
+root        6592    6591 sudo
+root        6593    6592 bash
+root        6607    6593 ps
+
+## Listening TCP ports
+State  Recv-Q Send-Q                          Local Address:Port  Peer Address:PortProcess                                                                        
+LISTEN 0      511                                 127.0.0.1:3000       0.0.0.0:*    users:(("MainThread",pid=3999,fd=24))                                         
+LISTEN 0      4096                                  0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=819,fd=3),("systemd",pid=1,fd=111))                        
+LISTEN 0      511                                   0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=3733,fd=5),("nginx",pid=3732,fd=5),("nginx",pid=820,fd=5))
+LISTEN 0      4096                            127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=461,fd=15))                                     
+LISTEN 0      4096                VM_TAILSCALE_IP%tailscale0:39210      0.0.0.0:*    users:(("tailscaled",pid=5890,fd=26))                                         
+LISTEN 0      4096                               127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=461,fd=17))                                     
+LISTEN 0      4096   [VM_TAILSCALE_IPV6]%tailscale0:63102         [::]:*    users:(("tailscaled",pid=5890,fd=29))                                         
+LISTEN 0      4096                                     [::]:22            [::]:*    users:(("sshd",pid=819,fd=4),("systemd",pid=1,fd=116))                        
+
+## Application health on VM loopback
+{"status":"ok","version":"1.0.0","topic":"48","pid":3999}
+
+## Recent application journals only
+Dec 10 07:33:14 filelab systemd[1]: filelab-worker.service: Main process exited, code=killed, status=9/KILL
+Dec 10 07:33:14 filelab systemd[1]: filelab-worker.service: Failed with result 'signal'.
+Dec 10 07:33:16 filelab systemd[1]: filelab-worker.service: Scheduled restart job, restart counter is at 1.
+Dec 10 07:33:16 filelab systemd[1]: Started filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:16 filelab node[4187]: {"time":"2026-12-10T07:33:16.477Z","event":"worker_started","pid":4187,"maxConcurrentJobs":1,"jobTimeoutMs":120000,"testDelayMs":5000,"production":false,"dataDir":"/var/lib/filelab"}
+Dec 10 07:33:16 filelab node[4187]: {"time":"2026-12-10T07:33:16.479Z","event":"worker_recovery","pid":4187,"job":"6340df65-b20e-484c-aec6-55a0578ed5ea","childPid":4163,"result":"interrupted"}
+Dec 10 07:33:16 filelab node[4187]: {"time":"2026-12-10T07:33:16.479Z","event":"worker_recovery_done","pid":4187,"recovered":1,"unconfirmed":0}
+Dec 10 07:33:16 filelab node[4187]: {"time":"2026-12-10T07:33:16.482Z","event":"job_started","pid":4187,"job":"0279e5e5-062e-4f32-89cd-be3430dd0e1d","childPid":4194}
+Dec 10 07:33:21 filelab node[4194]: {"time":"2026-12-10T07:33:21.531Z","event":"job_runner_done","pid":4194,"job":"0279e5e5-062e-4f32-89cd-be3430dd0e1d","artifacts":3}
+Dec 10 07:33:21 filelab node[4187]: {"time":"2026-12-10T07:33:21.537Z","event":"job_succeeded","pid":4187,"job":"0279e5e5-062e-4f32-89cd-be3430dd0e1d","artifacts":3}
+Dec 10 07:33:21 filelab systemd[1]: Stopping filelab-worker.service - FileLab queue worker coordinator (course topic 48)...
+Dec 10 07:33:21 filelab node[4187]: {"time":"2026-12-10T07:33:21.640Z","event":"worker_stopping","pid":4187,"signal":"SIGTERM","running":0}
+Dec 10 07:33:21 filelab systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 10 07:33:21 filelab systemd[1]: Stopped filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:21 filelab systemd[1]: Started filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:22 filelab node[4208]: {"time":"2026-12-10T07:33:22.004Z","event":"worker_started","pid":4208,"maxConcurrentJobs":1,"jobTimeoutMs":120000,"testDelayMs":5000,"production":false,"dataDir":"/var/lib/filelab"}
+Dec 10 07:33:22 filelab node[4208]: {"time":"2026-12-10T07:33:22.168Z","event":"worker_stopping","pid":4208,"signal":"SIGTERM","running":0}
+Dec 10 07:33:22 filelab systemd[1]: Stopping filelab-worker.service - FileLab queue worker coordinator (course topic 48)...
+Dec 10 07:33:22 filelab systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 10 07:33:22 filelab systemd[1]: Stopped filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:22 filelab systemd[1]: Started filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:22 filelab node[3999]: {"time":"2026-12-10T07:33:22.516Z","event":"job_accepted","pid":3999,"job":"70e3a45c-e6a1-4cb4-918b-89e5b5802f75","files":2,"bytes":87}
+Dec 10 07:33:22 filelab node[3999]: {"time":"2026-12-10T07:33:22.526Z","event":"job_accepted","pid":3999,"job":"28ce40bc-9956-4cc8-a392-1292e9a81843","files":2,"bytes":87}
+Dec 10 07:33:22 filelab node[3999]: {"time":"2026-12-10T07:33:22.531Z","event":"job_accepted","pid":3999,"job":"88fbb0f6-07ca-4627-8466-ce11e8ef1f32","files":2,"bytes":87}
+Dec 10 07:33:22 filelab node[3999]: {"time":"2026-12-10T07:33:22.535Z","event":"job_accepted","pid":3999,"job":"c525fe47-442b-44a8-91c6-d686dfa8391f","files":2,"bytes":87}
+Dec 10 07:33:22 filelab node[4313]: {"time":"2026-12-10T07:33:22.575Z","event":"worker_started","pid":4313,"maxConcurrentJobs":1,"jobTimeoutMs":120000,"testDelayMs":2500,"production":false,"dataDir":"/var/lib/filelab"}
+Dec 10 07:33:22 filelab node[4313]: {"time":"2026-12-10T07:33:22.579Z","event":"job_started","pid":4313,"job":"70e3a45c-e6a1-4cb4-918b-89e5b5802f75","childPid":4322}
+Dec 10 07:33:25 filelab node[4322]: {"time":"2026-12-10T07:33:25.121Z","event":"job_runner_done","pid":4322,"job":"70e3a45c-e6a1-4cb4-918b-89e5b5802f75","artifacts":3}
+Dec 10 07:33:25 filelab node[4313]: {"time":"2026-12-10T07:33:25.126Z","event":"job_succeeded","pid":4313,"job":"70e3a45c-e6a1-4cb4-918b-89e5b5802f75","artifacts":3}
+Dec 10 07:33:25 filelab node[4313]: {"time":"2026-12-10T07:33:25.186Z","event":"job_started","pid":4313,"job":"28ce40bc-9956-4cc8-a392-1292e9a81843","childPid":4441}
+Dec 10 07:33:27 filelab node[4441]: {"time":"2026-12-10T07:33:27.729Z","event":"job_runner_done","pid":4441,"job":"28ce40bc-9956-4cc8-a392-1292e9a81843","artifacts":3}
+Dec 10 07:33:27 filelab node[4313]: {"time":"2026-12-10T07:33:27.733Z","event":"job_succeeded","pid":4313,"job":"28ce40bc-9956-4cc8-a392-1292e9a81843","artifacts":3}
+Dec 10 07:33:27 filelab node[4313]: {"time":"2026-12-10T07:33:27.792Z","event":"job_started","pid":4313,"job":"88fbb0f6-07ca-4627-8466-ce11e8ef1f32","childPid":4507}
+Dec 10 07:33:30 filelab node[4507]: {"time":"2026-12-10T07:33:30.334Z","event":"job_runner_done","pid":4507,"job":"88fbb0f6-07ca-4627-8466-ce11e8ef1f32","artifacts":3}
+Dec 10 07:33:30 filelab node[4313]: {"time":"2026-12-10T07:33:30.339Z","event":"job_succeeded","pid":4313,"job":"88fbb0f6-07ca-4627-8466-ce11e8ef1f32","artifacts":3}
+Dec 10 07:33:30 filelab node[4313]: {"time":"2026-12-10T07:33:30.394Z","event":"job_started","pid":4313,"job":"c525fe47-442b-44a8-91c6-d686dfa8391f","childPid":4561}
+Dec 10 07:33:32 filelab node[4561]: {"time":"2026-12-10T07:33:32.932Z","event":"job_runner_done","pid":4561,"job":"c525fe47-442b-44a8-91c6-d686dfa8391f","artifacts":3}
+Dec 10 07:33:32 filelab node[4313]: {"time":"2026-12-10T07:33:32.936Z","event":"job_succeeded","pid":4313,"job":"c525fe47-442b-44a8-91c6-d686dfa8391f","artifacts":3}
+Dec 10 07:33:32 filelab systemd[1]: Stopping filelab-worker.service - FileLab queue worker coordinator (course topic 48)...
+Dec 10 07:33:32 filelab node[4313]: {"time":"2026-12-10T07:33:32.976Z","event":"worker_stopping","pid":4313,"signal":"SIGTERM","running":0}
+Dec 10 07:33:33 filelab systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 10 07:33:33 filelab systemd[1]: Stopped filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:33 filelab systemd[1]: Started filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:33 filelab node[4575]: {"time":"2026-12-10T07:33:33.329Z","event":"worker_started","pid":4575,"maxConcurrentJobs":1,"jobTimeoutMs":120000,"testDelayMs":2500,"production":false,"dataDir":"/var/lib/filelab"}
+Dec 10 07:33:33 filelab systemd[1]: Stopping filelab-worker.service - FileLab queue worker coordinator (course topic 48)...
+Dec 10 07:33:33 filelab node[4575]: {"time":"2026-12-10T07:33:33.492Z","event":"worker_stopping","pid":4575,"signal":"SIGTERM","running":0}
+Dec 10 07:33:33 filelab systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 10 07:33:33 filelab systemd[1]: Stopped filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:33 filelab systemd[1]: Started filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:33 filelab node[3999]: {"time":"2026-12-10T07:33:33.808Z","event":"job_accepted","pid":3999,"job":"a6da9223-5dfb-48d8-bcf9-d28088ef989d","files":2,"bytes":87}
+Dec 10 07:33:33 filelab node[3999]: {"time":"2026-12-10T07:33:33.812Z","event":"job_accepted","pid":3999,"job":"a14572c7-b0d9-458d-8c50-7e6b1983a3b0","files":2,"bytes":87}
+Dec 10 07:33:33 filelab node[3999]: {"time":"2026-12-10T07:33:33.815Z","event":"job_accepted","pid":3999,"job":"287c06e1-8617-46ef-ba1d-e08adcaa96da","files":2,"bytes":87}
+Dec 10 07:33:33 filelab node[3999]: {"time":"2026-12-10T07:33:33.818Z","event":"job_accepted","pid":3999,"job":"8ea5a839-2dc4-4b0f-a3f5-83ca12ed8407","files":2,"bytes":87}
+Dec 10 07:33:33 filelab node[4637]: {"time":"2026-12-10T07:33:33.853Z","event":"worker_started","pid":4637,"maxConcurrentJobs":2,"jobTimeoutMs":120000,"testDelayMs":2500,"production":false,"dataDir":"/var/lib/filelab"}
+Dec 10 07:33:33 filelab node[4637]: {"time":"2026-12-10T07:33:33.858Z","event":"job_started","pid":4637,"job":"a6da9223-5dfb-48d8-bcf9-d28088ef989d","childPid":4644}
+Dec 10 07:33:33 filelab node[4637]: {"time":"2026-12-10T07:33:33.863Z","event":"job_started","pid":4637,"job":"a14572c7-b0d9-458d-8c50-7e6b1983a3b0","childPid":4645}
+Dec 10 07:33:36 filelab node[4645]: {"time":"2026-12-10T07:33:36.401Z","event":"job_runner_done","pid":4645,"job":"a14572c7-b0d9-458d-8c50-7e6b1983a3b0","artifacts":3}
+Dec 10 07:33:36 filelab node[4644]: {"time":"2026-12-10T07:33:36.404Z","event":"job_runner_done","pid":4644,"job":"a6da9223-5dfb-48d8-bcf9-d28088ef989d","artifacts":3}
+Dec 10 07:33:36 filelab node[4637]: {"time":"2026-12-10T07:33:36.409Z","event":"job_succeeded","pid":4637,"job":"a14572c7-b0d9-458d-8c50-7e6b1983a3b0","artifacts":3}
+Dec 10 07:33:36 filelab node[4637]: {"time":"2026-12-10T07:33:36.409Z","event":"job_succeeded","pid":4637,"job":"a6da9223-5dfb-48d8-bcf9-d28088ef989d","artifacts":3}
+Dec 10 07:33:36 filelab node[4637]: {"time":"2026-12-10T07:33:36.464Z","event":"job_started","pid":4637,"job":"287c06e1-8617-46ef-ba1d-e08adcaa96da","childPid":4658}
+Dec 10 07:33:36 filelab node[4637]: {"time":"2026-12-10T07:33:36.466Z","event":"job_started","pid":4637,"job":"8ea5a839-2dc4-4b0f-a3f5-83ca12ed8407","childPid":4659}
+Dec 10 07:33:39 filelab node[4658]: {"time":"2026-12-10T07:33:39.007Z","event":"job_runner_done","pid":4658,"job":"287c06e1-8617-46ef-ba1d-e08adcaa96da","artifacts":3}
+Dec 10 07:33:39 filelab node[4637]: {"time":"2026-12-10T07:33:39.012Z","event":"job_succeeded","pid":4637,"job":"287c06e1-8617-46ef-ba1d-e08adcaa96da","artifacts":3}
+Dec 10 07:33:39 filelab node[4659]: {"time":"2026-12-10T07:33:39.015Z","event":"job_runner_done","pid":4659,"job":"8ea5a839-2dc4-4b0f-a3f5-83ca12ed8407","artifacts":3}
+Dec 10 07:33:39 filelab node[4637]: {"time":"2026-12-10T07:33:39.019Z","event":"job_succeeded","pid":4637,"job":"8ea5a839-2dc4-4b0f-a3f5-83ca12ed8407","artifacts":3}
+Dec 10 07:33:39 filelab systemd[1]: Stopping filelab-worker.service - FileLab queue worker coordinator (course topic 48)...
+Dec 10 07:33:39 filelab node[4637]: {"time":"2026-12-10T07:33:39.327Z","event":"worker_stopping","pid":4637,"signal":"SIGTERM","running":0}
+Dec 10 07:33:39 filelab systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 10 07:33:39 filelab systemd[1]: Stopped filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:39 filelab systemd[1]: Started filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:39 filelab systemd[1]: Stopping filelab-worker.service - FileLab queue worker coordinator (course topic 48)...
+Dec 10 07:33:39 filelab systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 10 07:33:39 filelab systemd[1]: Stopped filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:39 filelab systemd[1]: Started filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+Dec 10 07:33:39 filelab node[4740]: {"time":"2026-12-10T07:33:39.726Z","event":"worker_started","pid":4740,"maxConcurrentJobs":1,"jobTimeoutMs":120000,"testDelayMs":0,"production":true,"dataDir":"/var/lib/filelab"}
+Dec 10 07:41:21 filelab node[3999]: {"time":"2026-12-10T07:41:21.167Z","event":"job_accepted","pid":3999,"job":"92d77f88-6696-4972-9a94-1ec6a973e826","files":2,"bytes":87}
+Dec 10 07:41:21 filelab node[4740]: {"time":"2026-12-10T07:41:21.368Z","event":"job_started","pid":4740,"job":"92d77f88-6696-4972-9a94-1ec6a973e826","childPid":5314}
+Dec 10 07:41:21 filelab node[5314]: {"time":"2026-12-10T07:41:21.402Z","event":"job_runner_done","pid":5314,"job":"92d77f88-6696-4972-9a94-1ec6a973e826","artifacts":3}
+Dec 10 07:41:21 filelab node[4740]: {"time":"2026-12-10T07:41:21.407Z","event":"job_succeeded","pid":4740,"job":"92d77f88-6696-4972-9a94-1ec6a973e826","artifacts":3}
+An empty journal is NOT VERIFIED: check journal access and whether the services produced records.
+
+## Scope
+No settings changed. No restarts performed. Environment files and private keys were not read.
+A successful snapshot is not proof of code correctness, external access or reboot persistence.

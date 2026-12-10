@@ -1,0 +1,3 @@
+VM_TAILSCALE_IP tcp80=open HTTP FAILED: UND_ERR_SOCKET
+CGNAT_CONTROL_IP tcp80=open HTTP FAILED: UND_ERR_SOCKET
+interpretation: if both addresses behave the same (tcp open, HTTP fails), the responder is provider equipment, not the VM

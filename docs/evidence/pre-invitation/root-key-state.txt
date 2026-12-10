@@ -1,0 +1,6 @@
+no-port-forwarding,no-agent-forwarding,no-X11-forwarding,command="echo 'Please login as the user \"NONE\" rather than th
+---
+total 12
+drwx------ 2 root root 4096 Dec  9 22:49 .
+drwx------ 5 root root 4096 Dec 10 08:47 ..
+-rw------- 1 root root  254 Dec  9 22:49 authorized_keys

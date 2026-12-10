@@ -1,6 +1,6 @@
 {
-  "recordedAt": "2026-12-09T22:01:34.781Z",
-  "base": "http://127.0.0.1:3000",
+  "recordedAt": "2026-12-10T08:35:28.971Z",
+  "base": "http://127.0.0.1:8080",
   "cases": [
     {
       "name": "invalid params JSON -> 400",
@@ -91,9 +91,9 @@
       "expectedStatus": 202,
       "status": 202,
       "body": {
-        "id": "e198350b-5706-4308-9306-c59c297d8f3e",
+        "id": "366946d8-95bc-4185-a7a9-8dd88255042d",
         "state": "queued",
-        "createdAt": "2026-12-09T22:01:34.286Z"
+        "createdAt": "2026-12-10T08:35:27.159Z"
       },
       "ok": true
     },
@@ -101,11 +101,11 @@
       "name": "missing-uid job ends failed/unknown_user with no results",
       "ok": true,
       "job": {
-        "id": "e198350b-5706-4308-9306-c59c297d8f3e",
+        "id": "366946d8-95bc-4185-a7a9-8dd88255042d",
         "state": "failed",
-        "createdAt": "2026-12-09T22:01:34.286Z",
-        "startedAt": "2026-12-09T22:01:34.383Z",
-        "finishedAt": "2026-12-09T22:01:34.440Z",
+        "createdAt": "2026-12-10T08:35:27.159Z",
+        "startedAt": "2026-12-10T08:35:27.193Z",
+        "finishedAt": "2026-12-10T08:35:27.268Z",
         "error": {
           "code": "unknown_user",
           "message": "orders.csv: data row 2 references a missing user"
@@ -120,9 +120,9 @@
       "expectedStatus": 202,
       "status": 202,
       "body": {
-        "id": "5e7527f6-0691-401e-9be0-44864e16a347",
+        "id": "63500a0c-5352-4994-849e-a65196002b18",
         "state": "queued",
-        "createdAt": "2026-12-09T22:01:34.543Z"
+        "createdAt": "2026-12-10T08:35:27.373Z"
       },
       "ok": true
     },
@@ -130,11 +130,11 @@
       "name": "duplicate-uid job ends failed/duplicate_uid",
       "ok": true,
       "job": {
-        "id": "5e7527f6-0691-401e-9be0-44864e16a347",
+        "id": "63500a0c-5352-4994-849e-a65196002b18",
         "state": "failed",
-        "createdAt": "2026-12-09T22:01:34.543Z",
-        "startedAt": "2026-12-09T22:01:34.589Z",
-        "finishedAt": "2026-12-09T22:01:34.644Z",
+        "createdAt": "2026-12-10T08:35:27.373Z",
+        "startedAt": "2026-12-10T08:35:27.393Z",
+        "finishedAt": "2026-12-10T08:35:27.436Z",
         "error": {
           "code": "duplicate_uid",
           "message": "users.csv: duplicate uid at data row 2"
