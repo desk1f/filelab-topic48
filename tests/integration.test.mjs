@@ -3,7 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync, readdirSync, existsSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import net from 'node:net';
@@ -110,9 +111,9 @@ async function makeHarness({ workerEnv = {}, apiEnv = {}, withWorker = true } = 
   };
 }
 
-async function postJob(base, files, params = '{}') {
+async function postJob(base, files, params = '{}', omitParams = false) {
   const form = new FormData();
-  form.append('params', params);
+  if (!omitParams) form.append('params', params);
   for (const f of files) form.append('files', new Blob([f.content]), f.name);
   const res = await fetch(`${base}/api/jobs`, { method: 'POST', body: form });
   let body = null;
@@ -271,6 +272,63 @@ test('API: validation, limits and traversal defenses', async () => {
     assert.equal((await fetch(`${h.base}/api/jobs/${good.id}/results/`)).status, 404);
     // Input files are never served.
     assert.equal((await fetch(`${h.base}/api/jobs/${good.id}/input/0001.bin`)).status, 404);
+  } finally { await h.cleanup(); }
+});
+
+// Teacher feedback (2026-12-10): an empty params field must be rejected by the
+// SERVER with HTTP 400 — never silently treated as the documented absent-field
+// default {}. Real fixture files over real HTTP multipart; after every 400 the
+// SQLite row count, job directories, staging and the worker must be untouched.
+test('empty/whitespace params: 400, no SQLite row, no staging, worker idle', async () => {
+  const h = await makeHarness();
+  try {
+    // Direct read-only count of the SQLite table itself (not only the API view).
+    const sqliteCount = () => {
+      const db = new DatabaseSync(path.join(h.dataDir, 'filelab.sqlite'), { readOnly: true });
+      try { return db.prepare('SELECT COUNT(*) AS n FROM jobs').get().n; } finally { db.close(); }
+    };
+    const tmpEntries = () => (existsSync(path.join(h.dataDir, 'tmp')) ? readdirSync(path.join(h.dataDir, 'tmp')) : []);
+    const jobDirs = () => (existsSync(path.join(h.dataDir, 'jobs')) ? readdirSync(path.join(h.dataDir, 'jobs')) : []);
+    const workerStarted = () => h.worker.lines.filter((l) => l.includes('"event":"job_started"')).length;
+    assert.equal(sqliteCount(), 0);
+
+    // Empty string and whitespace-only values: HTTP 400 from the server.
+    for (const bad of ['', '   ', '\t\n ']) {
+      const res = await postJob(h.base, goodFiles, bad);
+      assert.equal(res.status, 400, `params=${JSON.stringify(bad)} must be 400`);
+      assert.equal(res.body.error.code, 'invalid_params_json');
+    }
+    // Malformed JSON and wrong JSON types are still rejected, no silent defaults.
+    for (const bad of ['{oops', 'null', '42', '"text"', '[]', '{"x":1}']) {
+      const res = await postJob(h.base, goodFiles, bad);
+      assert.equal(res.status, 400, `params=${bad} must be 400`);
+      assert.ok(['invalid_params_json', 'invalid_params'].includes(res.body.error.code));
+    }
+
+    // Nothing was created: no SQLite row, no job directory, no staging leftovers.
+    assert.equal(sqliteCount(), 0);
+    assert.deepEqual(jobDirs(), []);
+    assert.deepEqual(tmpEntries(), []);
+    // The worker never received a job; the API never logged an acceptance.
+    assert.equal(workerStarted(), 0);
+    assert.ok(!h.api.lines.some((l) => l.includes('"event":"job_accepted"')));
+    assert.deepEqual((await (await fetch(`${h.base}/api/jobs`)).json()).jobs, []);
+
+    // The documented absent-field assumption still holds: no params -> {}.
+    const absent = await postJob(h.base, goodFiles, '{}', true);
+    assert.equal(absent.status, 202);
+    const doneAbsent = await waitState(h.base, absent.body.id, ['succeeded']);
+    assert.equal(doneAbsent.error, null);
+
+    // A correct explicit {} request still succeeds end-to-end.
+    const ok = await postJob(h.base, goodFiles, '{}');
+    assert.equal(ok.status, 202);
+    const done = await waitState(h.base, ok.body.id, ['succeeded']);
+    assert.deepEqual(done.results.map((r) => r.name), ['users-anon.csv', 'orders-anon.csv', 'report.json']);
+    assert.equal(sqliteCount(), 2);
+    assert.deepEqual(tmpEntries(), []);
+    // Exactly the two accepted jobs reached the worker — none of the rejected ones.
+    assert.equal(workerStarted(), 2);
   } finally { await h.cleanup(); }
 });
 

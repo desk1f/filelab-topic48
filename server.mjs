@@ -101,10 +101,18 @@ app.post('/api/jobs', (req, res) => {
       }
 
       // params: JSON string field. Topic 48 expects exactly {}.
+      // An ABSENT field means {} (documented assumption, docs/API.md). A field
+      // that IS present must be a non-empty JSON string: "" or whitespace-only
+      // is a client error (400), never a silent default (teacher feedback).
       let params = {};
-      if (req.body && req.body.params !== undefined && req.body.params !== '') {
+      if (req.body && req.body.params !== undefined) {
+        const raw = req.body.params;
+        if (typeof raw !== 'string' || raw.trim() === '') {
+          cleanupReq(req);
+          return apiError(res, 400, 'invalid_params_json', 'params must be a non-empty JSON string');
+        }
         try {
-          params = JSON.parse(req.body.params);
+          params = JSON.parse(raw);
         } catch {
           cleanupReq(req);
           return apiError(res, 400, 'invalid_params_json', 'params must be a valid JSON string');
