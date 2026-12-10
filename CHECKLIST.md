@@ -69,7 +69,7 @@
 - [x] README: устройство системы; развёртывание с чистой ОС; эксплуатация и диагностика; выполненные испытания (4 раздела)
 - [x] Схема архитектуры и поток задания; API с примерами; схема SQLite; алгоритм темы 48; ошибки и восстановление; граница библиотеки/собственный код (docs/ARCHITECTURE.md, docs/API.md)
 - [x] Таблица испытаний: L1–L18 + V1–V9, V11 PASS, V10 NOT VERIFIED с причиной (docs/TEST-PROTOCOL.md); разборы с журналами: walkthrough-local.md, walkthrough-vm.md
-- [x] templates/submission.txt заполнен без секретов, неизвестное помечено «не настроено»; commit c03d9f6 + SHA256 архива 0364545e…
+- [x] templates/submission.txt заполнен без секретов, неизвестное помечено «не настроено»; commit 8683afd + SHA256 архива 0364545e…
 - [x] Архив исходников var/release/filelab-48-1.0.0-src.tar.gz (git archive, без node_modules/секретов/БД/ключей)
 - [x] Итоговый список PASS / FAIL / NOT VERIFIED: docs/FINAL-STATUS.md
 - [x] Чистый прогон по README в свежем клоне: 29/29 + check-http + сверка (docs/evidence/clean-run/); сверка хэшей установленного кода с исходниками (update install.sh)
@@ -83,20 +83,20 @@
 - [x] Итог зафиксирован: docs/FINAL-STATUS.md (раздел «Этап 7»)
 
 ## Внешняя независимая проверка ChatGPT — 2026-12-10
-- [x] Сверка мастер-промпта с репозиторием: независимый дочерний аудит уже выполнен (этап 7, commit 37a8e51); второй аудитор не запускался (запрет мастер-промпта)
+- [x] Сверка мастер-промпта с репозиторием: независимый дочерний аудит уже выполнен (этап 7, commit c770e6c); второй аудитор не запускался (запрет мастер-промпта)
 - [x] Свидетельства VM-испытаний V2–V5 добавлены в Git (gitignore `vm/` → `/vm/`); TEST-PROTOCOL, walkthrough-vm и записка согласованы с перегенерированными evidence (PID ребёнка 2155, пути docs/evidence/)
 - [x] Review-архив для ChatGPT: `dist/filelab-topic48-review.zip` (git archive HEAD + GIT-STATE.txt; без node_modules, ключей, БД, дисков VM); целостность проверена, SHA256 — в отчёте
 - [x] Заключение ChatGPT получено 2026-12-10; все замечания проверены и подтверждённые исправлены (раздел ниже)
-- [x] Окончательный архив сдачи: var/release/filelab-48-1.0.0-src.tar.gz (git archive 6311e48 + GIT-STATE.txt), SHA256 f30f81d5…; пересобран после сетевых работ
+- [x] Окончательный архив сдачи: var/release/filelab-48-1.0.0-src.tar.gz (git archive 3723c80 + GIT-STATE.txt), SHA256 f30f81d5…; пересобран после сетевых работ
 
-## Исправления по обзору ChatGPT — 2026-12-10 (commit e69d6d2)
+## Исправления по обзору ChatGPT — 2026-12-10 (commit 58f6d08)
 - [x] Замечания 1–4, 6 проверены по коду, подтверждены и исправлены точечно: src/recovery.mjs + worker.mjs (подтверждённая смерть, блокировка очереди, identity-защита PID на Linux), install.sh (is-active gate), .gitignore + application.log, package-lock.json 1.0.0, комментарий о сортировке
 - [x] 10 точечных тестов восстановления (фейки + безобидный sleeper, без опасных процессов); полный npm test 39/39 (tests-local.txt)
 - [x] kit: все 100 SHA256 по fixtures-manifest.json совпали; application.log отслеживается Git
 - [x] VM: install.sh обновлён (INSTALL OK, gate пройден); V2–V5 перезапущены — все PASS; в журнале worker_recovery_done {recovered:1, unconfirmed:0}
 - [x] VM: чистая npm ci на Node v24.22.2 — OK (75 пакетов); негативная проверка is-active gate — OK; audit-linux.sh под root — OK; sha256 12 установленных файлов совпали с Git
 - [x] V1 (check-http + сверка) на обновлённой VM — transport passed + 13/13 (docs/evidence/vm/)
-- [x] Замечание 5: карточка сдачи обновлена (commit 49cdf7e, SHA256 9615aa10…), финальный архив пересобран и проверен; review-архив dist/filelab-topic48-review.zip пересобран из финального HEAD
+- [x] Замечание 5: карточка сдачи обновлена (commit 900903c, SHA256 9615aa10…), финальный архив пересобран и проверен; review-архив dist/filelab-topic48-review.zip пересобран из финального HEAD
 - [x] Сетевая часть (замечание 7): диагностика OpenWrt выполнена (read-only), план Tailscale утверждён и реализован; роутер не изменялся
 
 ## Внешний доступ — Tailscale (план утверждён пользователем 2026-12-10)
@@ -106,7 +106,7 @@
 - [x] Логин узла filelab-48 выполнен пользователем: Tailscale IP VM_TAILSCALE_IP, tailscaled active/enabled; с самой VM сайт 200, /api/health 1.0.0, TCP 22 доступен (не внешняя проверка); netcheck: UDP есть, DERP доступен
 - [~] Приглашение преподавателю (node sharing): ОТЛОЖЕНО пользователем до проверки отчёта приёмки; шаги выданы (admin/machines → Share); внешняя проверка V9 уже выполнена с телефона через мобильный интернет — PASS (docs/PRE-INVITATION-CHECK.md §15)
 - [ ] Root SSH преподавателя: ждём публичный ключ + отдельное подтверждение (V10)
-- [x] Документы/архив обновлены после сетевых работ (commit 6311e48, архив пересобран)
+- [x] Документы/архив обновлены после сетевых работ (commit 3723c80, архив пересобран)
 
 ## Предварительная приёмка перед приглашением — 2026-12-10 (docs/PRE-INVITATION-CHECK.md)
 - [x] Аудит VM (audit-linux.sh + доп. проверки): systemd/nginx/API/worker/SQLite/Tailscale/автозапуск — PASS (docs/evidence/pre-invitation/vm-audit.txt, vm-extra.txt)
@@ -122,7 +122,7 @@
 
 ## Финальный этап по мастер-промпту с принятым образцом — 2026-12-10
 - [x] Прицельные проверки по обратной связи преподавателя (V11): 18/18 через Edge CDP против nginx VM (reload + скачивание трёх результатов, закрытие страницы, 11 MiB, 65 MiB HTML-413 nginx, битый UTF-8, params unexpected/date, staging и журнал без ПДн)
-- [x] Единственный подтверждённый дефект исправлен точечно: public/app.js — понятный текст лимита при любом 413 (commit 009e61f); npm test 39/39; VM обновлена install.sh; регресс UI 8/8; sha256 14 файлов = Git
+- [x] Единственный подтверждённый дефект исправлен точечно: public/app.js — понятный текст лимита при любом 413 (commit 4b469fb); npm test 39/39; VM обновлена install.sh; регресс UI 8/8; sha256 14 файлов = Git
 - [x] docs/DEFENSE-NOTES.md (14 пунктов к защите) и docs/SSH-DEMO.md (сценарий демонстрации проверяющему)
 - [x] Финальная записка DOCX собрана и проверена постранично (Word → PDF → PNG, 25 страниц); оглавление обновлено в Word, номера реальные
 - [x] README/FINAL-STATUS/TEST-PROTOCOL/PRE-INVITATION-CHECK/DEPLOY согласованы с новым состоянием; парольный вариант root SSH убран из DEPLOY §7 (политика: только ключ)

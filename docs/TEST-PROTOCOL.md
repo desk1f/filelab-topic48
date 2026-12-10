@@ -52,14 +52,14 @@ finishedAt−createdAt. Полные таблицы и сэмплы состоя
 | V8 | audit-linux.sh под root | права, пользователь, порты, VERSION=health | PASS: User=filelab обеих служб, /opt root:root, /var/lib filelab:filelab 0750, Node 127.0.0.1:3000, nginx :80, VERSION 1.0.0 = health | docs/evidence/audit-linux-vm.txt |
 | V9 | доступ к сайту и SSH с компьютера проверяющего | внешний адрес | PASS (сайт и полный цикл задания из внешней сети): 2026-12-10 iPhone через мобильный интернет, Tailscale-узел PHONE_TAILSCALE_IP, direct PHONE_PUBLIC_IP (P2P, не DERP); nginx: GET / 200, POST /api/jobs 202; задание 972d40b0-8800-4731-b0c4-f7b9ecdceb8e succeeded, 3 артефакта, сводка верна. Скачивание результатов с телефона не выполнялось (путь скачивания проверен через nginx локально); внешний SSH-вход — при подключении преподавателя (V10) | docs/evidence/pre-invitation/v9-phone-check.txt, docs/PRE-INVITATION-CHECK.md §15 |
 | V10 | root SSH для преподавателя | вход под root | NOT VERIFIED: требуется публичный ключ преподавателя и явное подтверждение пользователя на изменение SSH; инструкция готова | docs/DEPLOY.md §7, docs/SSH-DEMO.md |
-| V11 | прицельные проверки по обратной связи преподавателя: reload + повторное скачивание трёх результатов, закрытие страницы после принятия, 11 MiB через форму, 65 MiB (HTML 413 nginx), битый UTF-8 через форму, params unexpected/date, очистка staging и журнал без ПДн | понятные ошибки и восстановление истории; 400 на неизвестные params; 0 временных файлов и 0 ПДн в журнале | PASS 18/18 (Edge CDP против nginx VM, 2026-12-10, после правки UI 413 в commit 009e61f); регресс UI 8/8; sha256 14 установленных файлов = Git | docs/evidence/teacher-feedback/report.json, tf-*.png, tf-vm-staging-journal.txt; docs/evidence/ui/; pre-invitation/code-hashes.json |
+| V11 | прицельные проверки по обратной связи преподавателя: reload + повторное скачивание трёх результатов, закрытие страницы после принятия, 11 MiB через форму, 65 MiB (HTML 413 nginx), битый UTF-8 через форму, params unexpected/date, очистка staging и журнал без ПДн | понятные ошибки и восстановление истории; 400 на неизвестные params; 0 временных файлов и 0 ПДн в журнале | PASS 18/18 (Edge CDP против nginx VM, 2026-12-10, после правки UI 413 в commit 4b469fb); регресс UI 8/8; sha256 14 установленных файлов = Git | docs/evidence/teacher-feedback/report.json, tf-*.png, tf-vm-staging-journal.txt; docs/evidence/ui/; pre-invitation/code-hashes.json |
 
 После независимого аудита (этап 7) VM-испытания V2–V5 перезапущены на обновлённом
 коде; файлы V5 содержат абсолютные отметки createdAt/startedAt/finishedAt,
 перекрытие независимо пересчитано координатором: 1 при лимите 1 и 2 при лимите 2.
 Повторный локальный прогон после правок W2/W3: 29/29 (tests-local.txt).
 
-После независимого обзора ChatGPT (2026-12-10, правки e69d6d2): полный локальный
+После независимого обзора ChatGPT (2026-12-10, правки 58f6d08): полный локальный
 прогон 39/39 (включая 10 точечных тестов восстановления, L18); VM обновлена
 install.sh (INSTALL OK, жёсткий is-active gate); V1 перезапущен на обновлённой
 VM — transport_passed_semantic_review_required + 13/13; V2–V5 перезапущены —
@@ -82,7 +82,7 @@ docs/evidence/pre-invitation/. Внешняя проверка с другого
 Прицельные проверки по реальной обратной связи преподавателя (V11,
 2026-12-10): единственный подтверждённый дефект — при 413 от nginx (HTML, не
 JSON) страница показывала только «HTTP 413»; исправлено в public/app.js
-(commit 009e61f): понятный текст лимита для любого 413. После правки:
+(commit 4b469fb): понятный текст лимита для любого 413. После правки:
 npm test 39/39, update install.sh на VM (INSTALL OK), V11 18/18, регресс
 UI 8/8, sha256 14 установленных файлов = Git HEAD. Дата «30 февраля»
 проверена как неизвестный параметр params (400): календарная логика к
