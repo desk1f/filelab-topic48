@@ -169,25 +169,55 @@ sudo systemctl daemon-reload && sudo systemctl restart filelab-worker
 worker игнорирует `TEST_JOB_DELAY_MS` даже если он задан; через HTTP params
 задержка недоступна вообще.
 
-## 7. SSH-доступ преподавателя под root — ТРЕБУЕТСЯ ПОДТВЕРЖДЕНИЕ ПОЛЬЗОВАТЕЛЯ
+## 7. SSH-доступ преподавателя под root — временный парольный (настроено 2026-12-10)
 
-Сейчас **не настроено** (блокер сдачи). Безопасная процедура, выполнять только
-после явного согласия пользователя; пароль/ключ в репозиторий не помещать.
+Преподаватель получил приглашение в tailnet и отдельно запросил парольный
+вход под root. Пользователь подтвердил временный парольный вариант: VM
+учебная и будет удалена после сдачи и защиты. Пароль в репозиторий,
+документы, свидетельства и архивы не помещается — передаётся преподавателю
+лично пользователем.
 
-[VM] Вариант «ключ» (предпочтительно):
+Выполнено на VM (2026-12-10):
+
+- уникальные случайные 48 символов (CSPRNG ОС), установлены через `chpasswd`
+  строго через stdin — не аргументом командной строки, без записи в файлы,
+  скрипты и журналы, без shell tracing;
+- `/etc/ssh/sshd_config.d/50-cloud-init.conf`: `PasswordAuthentication yes` —
+  точечная правка единственной существующей директивы (sshd применяет первое
+  встреченное значение, поэтому более поздний drop-in её не переопределил бы);
+- `/etc/ssh/sshd_config.d/99-filelab-temp-root.conf`: `PermitRootLogin yes` —
+  единственная директива без конфликтующих дублей; `UsePAM yes` уже задан в
+  основном `sshd_config`; `PubkeyAuthentication yes` сохранён;
+- `sshd -t` до применения, эффективные значения проверены `sshd -T`,
+  перезагрузка `systemctl restart ssh`; порт 22 не менялся; вход `ops` по
+  существующему ключу проверен после изменений и работает.
+
+Доступ: `ssh root@VM_TAILSCALE_IP` (порт 22) — через Tailscale. Парольный
+вход root проверен новым SSH-соединением с хоста через локальный проброс
+127.0.0.1:2222 (`whoami` = root); вход с устройства преподавателя через
+Tailscale станет возможен после принятия им приглашения (устройство в
+tailnet ещё не появилось).
+
+Сетевые ограничения не менялись: WAN за NAT/CGNAT провайдера, проброс
+портов роутера не настраивается, funnel не включён, пробросы VirtualBox
+привязаны к 127.0.0.1; порт 22 не доступен из публичного интернета.
+UFW не включался (был inactive, остался inactive); цепочка ts-input
+принимает трафик с tailscale0, ShieldsUp=false — SSH через Tailscale
+разрешён без новых правил firewall.
+
+Откат после защиты:
 
 ```bash
-sudo install -d -m 700 /root/.ssh
-# добавить ПУБЛИЧНЫЙ ключ преподавателя в /root/.ssh/authorized_keys (0600)
-echo 'PermitRootLogin prohibit-password' | sudo tee /etc/ssh/sshd_config.d/99-root.conf
+sudo rm /etc/ssh/sshd_config.d/99-filelab-temp-root.conf
+sudo sed -i 's/^PasswordAuthentication yes$/PasswordAuthentication no/' /etc/ssh/sshd_config.d/50-cloud-init.conf
+sudo passwd -l root
 sudo sshd -t && sudo systemctl restart ssh
 ```
 
-Парольный root SSH не используется (политика проекта): только ключ +
-`PermitRootLogin prohibit-password`. Готовый сценарий —
-`scripts/vm-root-key.sh` (добавление публичного ключа, drop-in, `sshd -t`,
-restart, проверка is-active); применяется только после получения ключа
-преподавателя и отдельного явного подтверждения пользователя.
+Вариант «ключ» (`scripts/vm-root-key.sh`, `PermitRootLogin prohibit-password`)
+остаётся в проекте как альтернатива; не применялся — преподаватель запросил
+пароль. Прежняя политика «только ключ» заменена этим временным решением по
+явному запросу преподавателя и подтверждению пользователя.
 
 Ubuntu 24.04 использует socket-активацию SSH: проверять и `ssh.service`, и
 `ssh.socket` (`systemctl status ssh.socket`); у ssh.service нет директивы

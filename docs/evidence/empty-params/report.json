@@ -1,0 +1,179 @@
+{
+  "startedAt": "2026-12-10T19:13:46.234Z",
+  "base": "http://127.0.0.1:8080",
+  "checks": [
+    {
+      "name": "E1 params=\"\" -> 400 invalid_params_json",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"invalid_params_json\",\"message\":\"params must be a non-empty JSON string\"}}"
+    },
+    {
+      "name": "E1 params=\"   \" -> 400 invalid_params_json",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"invalid_params_json\",\"message\":\"params must be a non-empty JSON string\"}}"
+    },
+    {
+      "name": "E1 params=\"\\t\\n \" -> 400 invalid_params_json",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"invalid_params_json\",\"message\":\"params must be a non-empty JSON string\"}}"
+    },
+    {
+      "name": "E2 params={oops -> 400",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"invalid_params_json\",\"message\":\"params must be a valid JSON string\"}}"
+    },
+    {
+      "name": "E2 params=null -> 400",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"invalid_params\",\"message\":\"params must be a JSON object\"}}"
+    },
+    {
+      "name": "E2 params=42 -> 400",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"invalid_params\",\"message\":\"params must be a JSON object\"}}"
+    },
+    {
+      "name": "E2 params=\"text\" -> 400",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"invalid_params\",\"message\":\"params must be a JSON object\"}}"
+    },
+    {
+      "name": "E2 params=[] -> 400",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"invalid_params\",\"message\":\"params must be a JSON object\"}}"
+    },
+    {
+      "name": "E2 params={\"x\":1} -> 400",
+      "ok": true,
+      "detail": "{\"error\":{\"code\":\"invalid_params\",\"message\":\"topic 48 accepts no parameters; expected {}\"}}"
+    },
+    {
+      "name": "E3a API job listing unchanged after all rejected requests",
+      "ok": true,
+      "detail": "before=80 after=80"
+    },
+    {
+      "name": "E4a absent params field -> 202 (documented assumption)",
+      "ok": true,
+      "detail": "{\"id\":\"fd03b7d3-dfd0-4719-b45c-3a6abb033937\",\"state\":\"queued\",\"createdAt\":\"2026-12-10T19:13:43.875Z\"}"
+    },
+    {
+      "name": "E4b absent-params job succeeded",
+      "ok": true,
+      "detail": "succeeded"
+    },
+    {
+      "name": "E5a UI shows readable rejection (empty string)",
+      "ok": true,
+      "detail": "Отклонено: invalid_params_json: params must be a non-empty JSON string"
+    },
+    {
+      "name": "E5b no phantom job card, form keeps files (empty string)",
+      "ok": true,
+      "detail": "cards=81 keptFiles=true"
+    },
+    {
+      "name": "E5a UI shows readable rejection (whitespace)",
+      "ok": true,
+      "detail": "Отклонено: invalid_params_json: params must be a non-empty JSON string"
+    },
+    {
+      "name": "E5b no phantom job card, form keeps files (whitespace)",
+      "ok": true,
+      "detail": "cards=81 keptFiles=true"
+    },
+    {
+      "name": "E6a correct submit accepted after the errors",
+      "ok": true,
+      "detail": "Задание принято: d8b781de-9fa2-4a2f-9cfc-e12d43f9a3c4 (состояние: в очереди)."
+    },
+    {
+      "name": "E6b correct job succeeded",
+      "ok": true,
+      "detail": "succeeded"
+    },
+    {
+      "name": "E6c all three artifacts downloadable, bytes match manifest",
+      "ok": true,
+      "detail": "[{\"href\":\"/api/jobs/d8b781de-9fa2-4a2f-9cfc-e12d43f9a3c4/results/users-anon.csv\",\"status\":200,\"bytes\":40},{\"href\":\"/api/jobs/d8b781de-9fa2-4a2f-9cfc-e12d43f9a3c4/results/orders-anon.csv\",\"status\":200,\"bytes\":46},{\"href\":\"/api/jobs/d8b781de-9fa2-4a2f-9cfc-e12d43f9a3c4/results/report.json\",\"status\":200,\"bytes\":122}]"
+    },
+    {
+      "name": "E3c VM staging empty after rejected uploads",
+      "ok": true,
+      "detail": "files=0 dirs=0"
+    },
+    {
+      "name": "E3d VM SQLite row count equals API listing (no hidden/rejected rows)",
+      "ok": true,
+      "detail": "sqlite=82 api=82"
+    }
+  ],
+  "jobs": {
+    "absentParams": "fd03b7d3-dfd0-4719-b45c-3a6abb033937",
+    "correctAfterError": "d8b781de-9fa2-4a2f-9cfc-e12d43f9a3c4"
+  },
+  "probes": [
+    {
+      "params": "\"\"",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "invalid_params_json",
+          "message": "params must be a non-empty JSON string"
+        }
+      }
+    },
+    {
+      "params": "\"   \"",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "invalid_params_json",
+          "message": "params must be a non-empty JSON string"
+        }
+      }
+    },
+    {
+      "params": "\"\\t\\n \"",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "invalid_params_json",
+          "message": "params must be a non-empty JSON string"
+        }
+      }
+    },
+    {
+      "params": "{oops",
+      "status": 400,
+      "code": "invalid_params_json"
+    },
+    {
+      "params": "null",
+      "status": 400,
+      "code": "invalid_params"
+    },
+    {
+      "params": "42",
+      "status": 400,
+      "code": "invalid_params"
+    },
+    {
+      "params": "\"text\"",
+      "status": 400,
+      "code": "invalid_params"
+    },
+    {
+      "params": "[]",
+      "status": 400,
+      "code": "invalid_params"
+    },
+    {
+      "params": "{\"x\":1}",
+      "status": 400,
+      "code": "invalid_params"
+    }
+  ],
+  "finishedAt": "2026-12-10T19:13:55.033Z",
+  "outcome": "passed"
+}
