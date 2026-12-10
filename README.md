@@ -142,13 +142,19 @@ transport passed; смысловая сверка артефактов — 13/13
 (v24.22.2): V1 check-http + сверка 13/13; V2 перезапуск только API; V3 stop
 worker → очередь → start; V4 авария worker → interrupted; V5 серии 1 и 2;
 V6 выход из SSH; V7 reboot (история 33+ задания, units enabled); V8 аудит
-под root; чистый прогон по README в свежем клоне — PASS; update через
+под root; V9 внешний доступ с iPhone через мобильный интернет (сайт и
+задание); V11 прицельные проверки по обратной связи преподавателя — 18/18;
+чистый прогон по README в свежем клоне — PASS; update через
 install.sh с совпадением хэшей кода. Итоговый список —
 [`docs/FINAL-STATUS.md`](docs/FINAL-STATUS.md). Невыполненные пункты помечены
-NOT VERIFIED с причиной (внешний доступ и root SSH требуют решения/подтверждения
-пользователя; методичка кафедры отсутствует).
+NOT VERIFIED с причиной (root SSH преподавателя требует его публичного ключа
+и подтверждения пользователя; методички кафедры нет, оформление записки
+воспроизводит принятый преподавателем образец).
 
 Карточка сдачи: [`templates/submission.txt`](templates/submission.txt).
-Пояснительная записка (технический черновик до методички):
-[`docs/EXPLANATORY-NOTE.md`](docs/EXPLANATORY-NOTE.md).
+Пояснительная записка (финальная):
+[`docs/Пояснительная_записка_Самонин_Тема_48.docx`](docs/Пояснительная_записка_Самонин_Тема_48.docx),
+редактируемая версия — [`docs/EXPLANATORY-NOTE.md`](docs/EXPLANATORY-NOTE.md).
+Заметки к защите: [`docs/DEFENSE-NOTES.md`](docs/DEFENSE-NOTES.md).
+Сценарий демонстрации проверяющему: [`docs/SSH-DEMO.md`](docs/SSH-DEMO.md).
 Чеклист этапов: [`CHECKLIST.md`](CHECKLIST.md).

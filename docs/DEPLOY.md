@@ -183,17 +183,17 @@ echo 'PermitRootLogin prohibit-password' | sudo tee /etc/ssh/sshd_config.d/99-ro
 sudo sshd -t && sudo systemctl restart ssh
 ```
 
-[VM] Вариант «пароль»:
-
-```bash
-sudo passwd root                      # задать пароль, передать лично
-echo 'PermitRootLogin yes' | sudo tee /etc/ssh/sshd_config.d/99-root.conf
-sudo sshd -t && sudo systemctl restart ssh
-```
+Парольный root SSH не используется (политика проекта): только ключ +
+`PermitRootLogin prohibit-password`. Готовый сценарий —
+`scripts/vm-root-key.sh` (добавление публичного ключа, drop-in, `sshd -t`,
+restart, проверка is-active); применяется только после получения ключа
+преподавателя и отдельного явного подтверждения пользователя.
 
 Ubuntu 24.04 использует socket-активацию SSH: проверять и `ssh.service`, и
-`ssh.socket` (`systemctl status ssh.socket`), доступность после reboot —
-фактическим подключением.
+`ssh.socket` (`systemctl status ssh.socket`); у ssh.service нет директивы
+Sockets=, поэтому после restart проверить, что socket-активация не конфликтует
+(фактический вход из второй сессии). Доступность после reboot — фактическим
+подключением. Сценарий демонстрации проверяющему — `docs/SSH-DEMO.md`.
 [REV] Проверка с другой машины: `ssh root@VM_TAILSCALE_IP` (через Tailscale, §8).
 
 ## 8. Внешний доступ через Tailscale (настроено 2026-12-10, план утверждён пользователем)
