@@ -1,0 +1,52 @@
+
+> filelab-48@1.0.0 test
+> node --test "tests/*.test.mjs"
+
+✔ main fixture case matches expected.json facts and literal outputs (3.6631ms)
+✔ rerun of identical inputs gives identical aliases and bytes (0.9166ms)
+✔ sorting is by code points, not input row order; extra user and orders (0.7244ms)
+✔ sorting rule pinned for "2" and "10": string order, "10" before "2" (0.4852ms)
+✔ code point order differs from UTF-16 unit order (U+FFFF vs U+10000) (0.3962ms)
+✔ order referencing a missing uid fails the whole job (0.429ms)
+✔ duplicate users.uid is rejected (0.2307ms)
+✔ header-only orders table is valid and yields zero counts (0.3171ms)
+✔ header-only users and orders tables are valid (documented choice) (0.2599ms)
+✔ quotes, comma and newline inside fields survive parsing and rewriting (0.465ms)
+✔ invalid UTF-8 is rejected strictly (0.2907ms)
+✔ UTF-8 BOM is accepted and stripped (0.2368ms)
+✔ wrong headers are rejected (0.3ms)
+✔ duplicate column names are rejected (0.48ms)
+✔ empty and malformed CSV are rejected (0.6153ms)
+✔ wrong number of input files is rejected (0.0974ms)
+✔ empty uid strings are allowed and unique (documented choice) (0.2062ms)
+✔ no original emails, uids or mapping leak into artifacts or report (0.3683ms)
+✔ error messages never contain uid values or file content (0.2235ms)
+✔ integrity holds for a larger generated set (40 users, 200 orders) (4.2278ms)
+✔ API + worker: health, main case, semantic artifacts, listing, downloads (1221.709ms)
+✔ API: validation, limits and traversal defenses (1241.6856ms)
+✔ empty/whitespace params: 400, no SQLite row, no staging, worker idle (999.54ms)
+✔ worker stop: API keeps accepting and showing the queue; start resumes it (1455.4569ms)
+✔ API restart does not interrupt a running worker job; history persists (3343.931ms)
+✔ worker crash: running -> failed/interrupted after child confirmed dead; queue resumes (5196.1796ms)
+✔ MAX_CONCURRENT_JOBS=1: never more than one running, FIFO by acceptance (6237.4044ms)
+✔ MAX_CONCURRENT_JOBS=2: two run simultaneously, never three (4070.5584ms)
+✔ job timeout kills the child and records a clear error (2924.1155ms)
+✔ production profile ignores TEST_JOB_DELAY_MS (853.8984ms)
+✔ recovery: already dead (or no pid) is confirmed without any signal (1.6406ms)
+✔ recovery: SIGTERM death returns explicit true, no SIGKILL (0.1956ms)
+✔ recovery: SIGKILL escalation after SIGTERM is confirmed (0.23ms)
+✔ recovery: unconfirmed death returns explicit false (job must stay running) (0.285ms)
+✔ recovery: reused PID is never signaled and counts as gone (0.1317ms)
+✔ recovery: unreadable identity is never signaled and stays unconfirmed (0.0844ms)
+✔ recovery: PID reused while waiting after SIGTERM — no SIGKILL to stranger (0.279ms)
+✔ childIdentity: linux cmdline matching and platform fallback (0.1822ms)
+✔ recoverRunning: finalizes only confirmed rows, returns unconfirmed count (0.1439ms)
+✔ recovery: real harmless child dies by SIGTERM and death is confirmed (6.2626ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27637.0536
