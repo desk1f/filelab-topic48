@@ -1,0 +1,50 @@
+{
+  "jobId": "617c3000-ea0a-4f43-abb4-13b3045085bc",
+  "queued": {
+    "id": "617c3000-ea0a-4f43-abb4-13b3045085bc",
+    "state": "queued",
+    "createdAt": "2026-12-09T23:29:13.961Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "error": null,
+    "results": [],
+    "inputCount": 2,
+    "inputBytes": 87
+  },
+  "final": {
+    "id": "617c3000-ea0a-4f43-abb4-13b3045085bc",
+    "state": "succeeded",
+    "createdAt": "2026-12-09T23:29:13.961Z",
+    "startedAt": "2026-12-09T23:29:15.016Z",
+    "finishedAt": "2026-12-09T23:29:15.064Z",
+    "error": null,
+    "results": [
+      {
+        "name": "users-anon.csv",
+        "size": 40,
+        "url": "/api/jobs/617c3000-ea0a-4f43-abb4-13b3045085bc/results/users-anon.csv"
+      },
+      {
+        "name": "orders-anon.csv",
+        "size": 46,
+        "url": "/api/jobs/617c3000-ea0a-4f43-abb4-13b3045085bc/results/orders-anon.csv"
+      },
+      {
+        "name": "report.json",
+        "size": 122,
+        "url": "/api/jobs/617c3000-ea0a-4f43-abb4-13b3045085bc/results/report.json",
+        "summary": {
+          "users": 2,
+          "orders": 3,
+          "ordersPerUser": [
+            2,
+            1
+          ],
+          "ordersPerUserPreserved": true
+        }
+      }
+    ],
+    "inputCount": 2,
+    "inputBytes": 87
+  }
+}

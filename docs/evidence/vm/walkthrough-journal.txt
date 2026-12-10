@@ -1,0 +1,8 @@
+{"time":"2026-12-09T23:14:36.019Z","event":"job_accepted","pid":632,"job":"bc9bc653-8f3e-42da-b54e-0e24a77dd52a","files":2,"bytes":87}
+{"time":"2026-12-09T23:14:36.028Z","event":"job_accepted","pid":632,"job":"4bf0777a-a006-4632-b97e-c0249cf03a4c","files":2,"bytes":80}
+{"time":"2026-12-09T23:14:36.203Z","event":"job_started","pid":633,"job":"bc9bc653-8f3e-42da-b54e-0e24a77dd52a","childPid":1141}
+{"time":"2026-12-09T23:14:36.260Z","event":"job_runner_done","pid":1141,"job":"bc9bc653-8f3e-42da-b54e-0e24a77dd52a","artifacts":3}
+{"time":"2026-12-09T23:14:36.265Z","event":"job_succeeded","pid":633,"job":"bc9bc653-8f3e-42da-b54e-0e24a77dd52a","artifacts":3}
+{"time":"2026-12-09T23:14:36.403Z","event":"job_started","pid":633,"job":"4bf0777a-a006-4632-b97e-c0249cf03a4c","childPid":1148}
+{"time":"2026-12-09T23:14:36.440Z","event":"job_runner_failed","pid":1148,"job":"4bf0777a-a006-4632-b97e-c0249cf03a4c","code":"unknown_user"}
+{"time":"2026-12-09T23:14:36.445Z","event":"job_failed","pid":633,"job":"4bf0777a-a006-4632-b97e-c0249cf03a4c","code":"unknown_user","exitCode":1,"signal":null}

@@ -1,0 +1,922 @@
+{
+  "measuredAt": "2026-12-09T23:29:34.426Z",
+  "seriesSize": 4,
+  "allSucceeded": true,
+  "timestampSource": "job.createdAt/startedAt/finishedAt from GET /api/jobs (VM clock, UTC ISO 8601)",
+  "maxConcurrentJobs": 1,
+  "observedMaxRunning": 1,
+  "timings": [
+    {
+      "id": "2678128a-329d-48ee-b013-d376bcc3f2a7",
+      "state": "succeeded",
+      "createdAt": "2026-12-09T23:29:23.939Z",
+      "startedAt": "2026-12-09T23:29:23.970Z",
+      "finishedAt": "2026-12-09T23:29:26.514Z",
+      "queueWaitMs": 31,
+      "processingMs": 2544,
+      "totalMs": 2575
+    },
+    {
+      "id": "2bf326aa-04e3-4ce6-98b2-d4e55d31a175",
+      "state": "succeeded",
+      "createdAt": "2026-12-09T23:29:23.942Z",
+      "startedAt": "2026-12-09T23:29:26.574Z",
+      "finishedAt": "2026-12-09T23:29:29.119Z",
+      "queueWaitMs": 2632,
+      "processingMs": 2545,
+      "totalMs": 5177
+    },
+    {
+      "id": "afa69909-612f-406b-814e-ee1b45425751",
+      "state": "succeeded",
+      "createdAt": "2026-12-09T23:29:23.946Z",
+      "startedAt": "2026-12-09T23:29:29.179Z",
+      "finishedAt": "2026-12-09T23:29:31.721Z",
+      "queueWaitMs": 5233,
+      "processingMs": 2542,
+      "totalMs": 7775
+    },
+    {
+      "id": "c627c933-2a8e-4d94-a6ab-68858f3345fc",
+      "state": "succeeded",
+      "createdAt": "2026-12-09T23:29:23.948Z",
+      "startedAt": "2026-12-09T23:29:31.783Z",
+      "finishedAt": "2026-12-09T23:29:34.330Z",
+      "queueWaitMs": 7835,
+      "processingMs": 2547,
+      "totalMs": 10382
+    }
+  ],
+  "samples": [
+    {
+      "time": "2026-12-09T23:29:23.950Z",
+      "running": 0,
+      "states": [
+        "2678128a:queued",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:24.072Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:24.194Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:24.316Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:24.437Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:24.559Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:24.681Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:24.802Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:24.924Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:25.045Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:25.167Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:25.289Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:25.412Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:25.534Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:25.656Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:25.778Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:25.899Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:26.021Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:26.144Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:26.265Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:26.387Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:26.511Z",
+      "running": 1,
+      "states": [
+        "2678128a:running",
+        "2bf326aa:queued",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:26.633Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:26.755Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:26.877Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:27.000Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:27.121Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:27.242Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:27.364Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:27.485Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:27.607Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:27.728Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:27.850Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:27.972Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:28.093Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:28.214Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:28.336Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:28.457Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:28.579Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:28.700Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:28.822Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:28.943Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:29.065Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:running",
+        "afa69909:queued",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:29.187Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:29.307Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:29.429Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:29.551Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:29.673Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:29.795Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:29.917Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:30.038Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:30.160Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:30.281Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:30.403Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:30.524Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:30.646Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:30.768Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:30.890Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:31.012Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:31.133Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:31.254Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:31.376Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:31.498Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:31.620Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:running",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:31.743Z",
+      "running": 0,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:queued"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:31.864Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:31.986Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:32.107Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:32.229Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:32.352Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:32.474Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:32.596Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:32.717Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:32.839Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:32.961Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:33.083Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:33.205Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:33.326Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:33.448Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:33.570Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:33.693Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:33.815Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:33.938Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:34.059Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:34.182Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:34.303Z",
+      "running": 1,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:running"
+      ]
+    },
+    {
+      "time": "2026-12-09T23:29:34.425Z",
+      "running": 0,
+      "states": [
+        "2678128a:succeeded",
+        "2bf326aa:succeeded",
+        "afa69909:succeeded",
+        "c627c933:succeeded"
+      ]
+    }
+  ]
+}

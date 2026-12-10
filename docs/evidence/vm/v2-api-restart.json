@@ -1,0 +1,40 @@
+{
+  "jobId": "ea7eec0e-df93-40bb-9292-5db53b77a08a",
+  "midState": "running",
+  "final": {
+    "id": "ea7eec0e-df93-40bb-9292-5db53b77a08a",
+    "state": "succeeded",
+    "createdAt": "2026-12-09T23:29:10.170Z",
+    "startedAt": "2026-12-09T23:29:10.356Z",
+    "finishedAt": "2026-12-09T23:29:13.406Z",
+    "error": null,
+    "results": [
+      {
+        "name": "users-anon.csv",
+        "size": 40,
+        "url": "/api/jobs/ea7eec0e-df93-40bb-9292-5db53b77a08a/results/users-anon.csv"
+      },
+      {
+        "name": "orders-anon.csv",
+        "size": 46,
+        "url": "/api/jobs/ea7eec0e-df93-40bb-9292-5db53b77a08a/results/orders-anon.csv"
+      },
+      {
+        "name": "report.json",
+        "size": 122,
+        "url": "/api/jobs/ea7eec0e-df93-40bb-9292-5db53b77a08a/results/report.json",
+        "summary": {
+          "users": 2,
+          "orders": 3,
+          "ordersPerUser": [
+            2,
+            1
+          ],
+          "ordersPerUserPreserved": true
+        }
+      }
+    ],
+    "inputCount": 2,
+    "inputBytes": 87
+  }
+}

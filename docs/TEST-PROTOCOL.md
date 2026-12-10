@@ -11,7 +11,7 @@ Ubuntu Server 24.04.5 LTS VM (VirtualBox 7.2.4), Node v24.22.2.
 
 | № | Вход / параметры | ID задания | Ожидание | Факт | Свидетельство |
 |---|---|---|---|---|---|
-| L1 | fixtures/48 users+orders, params {} | a5117e65-1079-4123-8659-a8b2ca88a3ad | 202 → succeeded; артефакты по expected.json | PASS: transport + 13/13 смысловых | report-48-local/report.json, semantic-verification.json |
+| L1 | fixtures/48 users+orders, params {} | a5117e65-1079-4123-8659-a8b2ca88a3ad | 202 → succeeded; артефакты по expected.json | PASS: transport + 13/13 смысловых | docs/evidence/local/report.json, semantic-verification.json |
 | L2 | повторный запуск тех же входов | (второй job в L1-прогоне) | те же псевдонимы и байты | PASS | tests/integration.test.mjs, tests-local.txt |
 | L3 | изменённый допустимый вход (доп. пользователи, сортировка ≠ порядок строк) | unit | псевдонимы по кодовым точкам | PASS | tests/anonymize48.test.mjs |
 | L4 | заказ на отсутствующий uid | 55a867c6-842d-4164-9ca9-3a2dcffe84db (локальный демо-прогон) + HTTP-прогон | failed/unknown_user, results [] | PASS | docs/evidence/http-errors.json |
@@ -41,10 +41,10 @@ finishedAt−createdAt. Полные таблицы и сэмплы состоя
 
 | № | Испытание | Ожидание | Факт | Свидетельство |
 |---|---|---|---|---|
-| V1 | check-http через nginx VM (127.0.0.1:8080) + смысловая сверка | transport passed + факты expected.json | PASS: transport_passed_semantic_review_required + 13/13 | report-48-vm/report.json, semantic-verification.json |
+| V1 | check-http через nginx VM (127.0.0.1:8080) + смысловая сверка | transport passed + факты expected.json | PASS: transport_passed_semantic_review_required + 13/13 | docs/evidence/vm/report.json, semantic-verification.json |
 | V2 | перезапуск только API при running (задержка 3000) | данные и worker сохраняются | PASS: mid=running, затем succeeded | docs/evidence/vm/v2-api-restart.json |
 | V3 | остановка worker → очередь → старт | API принимает, queued видны, продолжить | PASS | docs/evidence/vm/v3-worker-stop.json |
-| V4 | авария worker (SIGKILL main) при наблюдавшемся running | failed/interrupted после подтверждения смерти ребёнка; очередь продолжается | PASS: interrupted, ребёнок 4568 мёртв, queued→succeeded; дети умирают вместе с координатором (control-group/IPC), восстановление подтверждает смерть | docs/evidence/vm/v4-worker-crash.json |
+| V4 | авария worker (SIGKILL main) при наблюдавшемся running | failed/interrupted после подтверждения смерти ребёнка; очередь продолжается | PASS: interrupted, ребёнок 2155 мёртв (orphanAliveAfterCrash=false, прогон этапа 7), queued→succeeded; дети умирают вместе с координатором (control-group/IPC), восстановление подтверждает смерть | docs/evidence/vm/v4-worker-crash.json |
 | V5 | серии 4 заданий на VM, лимиты 1 и 2, задержка 2500 (тестовый профиль через /etc/filelab-test.env) | max running 1 и 2 | PASS: observedMaxRunning 1 и 2, все succeeded | docs/evidence/vm/v5-series-max1.json, v5-series-max2.json |
 | V6 | выход из SSH | сервисы работают | PASS: health ok после завершения SSH-сессий | журнал испытаний, curl 8080 |
 | V7 | reboot ОС | службы, сайт, SSH, история восстановлены | PASS: boot -1/0 в journalctl, units enabled, 33 задания в истории, health ok, SSH работает (ssh.socket enabled, ssh.service disabled-but-triggered) | вывод uptime/is-enabled/jobs после reboot |

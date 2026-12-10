@@ -152,9 +152,9 @@ read-only аудитом `kit/audit-linux.sh` и испытаниями.
 - unit-тесты предметного модуля и интеграционные тесты инфраструктуры:
   **29/29 PASS** (`docs/evidence/tests-local.txt`);
 - транспортная проверка комплектом `check-http.mjs`:
-  **transport_passed_semantic_review_required** (`report-48-local/report.json`);
+  **transport_passed_semantic_review_required** (`docs/evidence/local/report.json`);
 - независимая смысловая сверка скачанных артефактов с `cases/48/expected.json`:
-  **13/13 PASS** (`report-48-local/semantic-verification.json`);
+  **13/13 PASS** (`docs/evidence/local/semantic-verification.json`);
 - серии из 4 заданий при `MAX_CONCURRENT_JOBS=1` и `=2` с тестовой задержкой
   2500 мс: наблюдавшийся максимум running = 1 и = 2, FIFO соблюдён; замеры
   ожидания в очереди, обработки и общего времени по отметкам

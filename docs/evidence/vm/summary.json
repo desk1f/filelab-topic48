@@ -1,0 +1,32 @@
+{
+  "finishedAt": "2026-12-09T23:29:41.072Z",
+  "results": [
+    {
+      "name": "V2 API restart does not interrupt running job",
+      "ok": true,
+      "detail": "mid=running"
+    },
+    {
+      "name": "V3 worker stop: queue visible via API, resumes on start",
+      "ok": true
+    },
+    {
+      "name": "V4 crash: running -> interrupted, old child confirmed dead, queue resumes",
+      "ok": true,
+      "detail": "childAliveAfterCrash=false (children die with the coordinator: systemd control-group kill on failure / IPC closure; recovery confirms death either way)"
+    },
+    {
+      "name": "V5 series MAX=1: observed max running 1",
+      "ok": true
+    },
+    {
+      "name": "V5 series MAX=2: observed max running 2",
+      "ok": true
+    },
+    {
+      "name": "production profile restored",
+      "ok": true
+    }
+  ],
+  "outcome": "passed"
+}

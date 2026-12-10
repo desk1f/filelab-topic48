@@ -1,0 +1,66 @@
+{
+  "running": "7f4aba31-b6ab-4c9a-a24b-911674db21a9",
+  "queued": {
+    "id": "1e4337be-428c-4d5c-8549-cd5051c9ea6b",
+    "state": "queued",
+    "createdAt": "2026-12-09T23:29:15.677Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "error": null,
+    "results": [],
+    "inputCount": 2,
+    "inputBytes": 87
+  },
+  "orphanPid": 2155,
+  "orphanAliveAfterCrash": false,
+  "interrupted": {
+    "id": "7f4aba31-b6ab-4c9a-a24b-911674db21a9",
+    "state": "failed",
+    "createdAt": "2026-12-09T23:29:15.671Z",
+    "startedAt": "2026-12-09T23:29:15.703Z",
+    "finishedAt": "2026-12-09T23:29:17.974Z",
+    "error": {
+      "code": "interrupted",
+      "message": "worker restarted; the previous run was interrupted"
+    },
+    "results": [],
+    "inputCount": 2,
+    "inputBytes": 87
+  },
+  "resumed": {
+    "id": "1e4337be-428c-4d5c-8549-cd5051c9ea6b",
+    "state": "succeeded",
+    "createdAt": "2026-12-09T23:29:15.677Z",
+    "startedAt": "2026-12-09T23:29:17.974Z",
+    "finishedAt": "2026-12-09T23:29:23.026Z",
+    "error": null,
+    "results": [
+      {
+        "name": "users-anon.csv",
+        "size": 40,
+        "url": "/api/jobs/1e4337be-428c-4d5c-8549-cd5051c9ea6b/results/users-anon.csv"
+      },
+      {
+        "name": "orders-anon.csv",
+        "size": 46,
+        "url": "/api/jobs/1e4337be-428c-4d5c-8549-cd5051c9ea6b/results/orders-anon.csv"
+      },
+      {
+        "name": "report.json",
+        "size": 122,
+        "url": "/api/jobs/1e4337be-428c-4d5c-8549-cd5051c9ea6b/results/report.json",
+        "summary": {
+          "users": 2,
+          "orders": 3,
+          "ordersPerUser": [
+            2,
+            1
+          ],
+          "ordersPerUserPreserved": true
+        }
+      }
+    ],
+    "inputCount": 2,
+    "inputBytes": 87
+  }
+}

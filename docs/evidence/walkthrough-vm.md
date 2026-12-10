@@ -3,7 +3,7 @@
 Среда: Ubuntu Server 24.04.5 LTS (VM FileLab-Ubuntu-2404), Node v24.22.2,
 версия приложения 1.0.0, 2026-12-09/10 (UTC). Журнал: journald,
 `journalctl -u filelab-api -u filelab-worker -o cat` (фрагмент снят под root,
-полный файл — `vm/walkthrough-journal.txt`). API pid 632, координатор pid 633.
+полный файл — `docs/evidence/vm/walkthrough-journal.txt`). API pid 632, координатор pid 633.
 
 ## Успешное задание bc9bc653-8f3e-42da-b54e-0e24a77dd52a
 
@@ -38,5 +38,6 @@ params `{}`.
 исходных uid, ни email, ни содержимого файлов.
 
 Дополнительно: разбор прерванного задания (код `interrupted`) после аварии
-worker — в `vm/v4-worker-crash.json` (running наблюдался, PID ребёнка 4568,
-после перезапуска координатора задание failed/interrupted, очередь продолжена).
+worker — в `docs/evidence/vm/v4-worker-crash.json` (повторный прогон этапа 7:
+running наблюдался, PID ребёнка 2155, после перезапуска координатора задание
+failed/interrupted, очередь продолжена).
