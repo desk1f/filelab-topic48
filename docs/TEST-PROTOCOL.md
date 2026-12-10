@@ -50,7 +50,7 @@ finishedAt−createdAt. Полные таблицы и сэмплы состоя
 | V6 | выход из SSH | сервисы работают | PASS: health ok после завершения SSH-сессий | журнал испытаний, curl 8080 |
 | V7 | reboot ОС | службы, сайт, SSH, история восстановлены | PASS: boot -1/0 в journalctl, units enabled, 33 задания в истории, health ok, SSH работает (ssh.socket enabled, ssh.service disabled-but-triggered) | вывод uptime/is-enabled/jobs после reboot |
 | V8 | audit-linux.sh под root | права, пользователь, порты, VERSION=health | PASS: User=filelab обеих служб, /opt root:root, /var/lib filelab:filelab 0750, Node 127.0.0.1:3000, nginx :80, VERSION 1.0.0 = health | docs/evidence/audit-linux-vm.txt |
-| V9 | доступ к сайту и SSH с компьютера проверяющего | внешний адрес | NOT VERIFIED: внешний доступ не настроен (решение пользователя: роутер/VPN/публичный IP); 127.0.0.1 и NAT-адрес не считаются | docs/DEPLOY.md §8 |
+| V9 | доступ к сайту и SSH с компьютера проверяющего | внешний адрес | NOT VERIFIED (настроено, внешняя проверка ожидается): Tailscale на VM, узел filelab-48 = VM_TAILSCALE_IP; с самой VM сайт 200 и TCP 22 доступны (не внешняя проверка); приглашение преподавателю ещё не принято | docs/DEPLOY.md §8 |
 | V10 | root SSH для преподавателя | вход под root | NOT VERIFIED: требуется явное подтверждение пользователя на изменение SSH; инструкция готова | docs/DEPLOY.md §7 |
 
 После независимого аудита (этап 7) VM-испытания V2–V5 перезапущены на обновлённом
