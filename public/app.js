@@ -186,6 +186,11 @@ async function submitJob(event) {
       $('upload-form').reset();
       await loadJobs();
       renderDetails();
+    } else if (status === 413) {
+      // Human-readable limit text even when the 413 comes from Nginx as HTML
+      // (body is null then) — teacher feedback: the user must see why.
+      const detail = body && body.error ? `${body.error.code}: ${body.error.message}` : 'HTTP 413, ответ Nginx';
+      statusLine.textContent = `Отклонено: превышен лимит загрузки — не более 10 MiB на файл и 50 MiB суммарно (${detail}).`;
     } else {
       const msg = body && body.error ? `${body.error.code}: ${body.error.message}` : `HTTP ${status}`;
       statusLine.textContent = `Отклонено: ${msg}`;
