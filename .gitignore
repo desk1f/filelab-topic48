@@ -3,6 +3,7 @@ var/
 /vm/
 dist/
 *.log
+!kit/fixtures/45/application.log
 .env
 report-*/
 файлы от преподавателя/

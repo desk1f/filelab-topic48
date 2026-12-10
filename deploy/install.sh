@@ -83,6 +83,14 @@ log "Start services"
 systemctl restart filelab-api.service
 systemctl restart filelab-worker.service
 sleep 2
+# Hard gate: every required service must be active, otherwise the install fails.
+# The informational status output below never replaces this check.
+for svc in filelab-api.service filelab-worker.service nginx.service; do
+  if ! systemctl is-active --quiet "$svc"; then
+    systemctl --no-pager --lines=20 status "$svc" || true
+    die "$svc is not active after start"
+  fi
+done
 systemctl --no-pager --lines=0 status filelab-api.service filelab-worker.service || true
 
 log "Verification"

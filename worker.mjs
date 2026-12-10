@@ -6,12 +6,15 @@
 //
 // Recovery rule: at startup every job left in 'running' belongs to a previous
 // coordinator instance. The coordinator confirms each old child is dead
-// (SIGTERM, then SIGKILL if needed) and only then marks the job
-// failed/interrupted. Queued jobs are untouched and continue normally.
+// (identity-checked SIGTERM, then SIGKILL if needed) and ONLY then marks the
+// job failed/interrupted. If death cannot be confirmed, the job stays
+// 'running', queue processing is blocked, and recovery is retried every 5 s.
+// Queued jobs are untouched. On Linux a PID-reuse guard re-identifies the
+// child via /proc cmdline before any signal (src/recovery.mjs); on Windows
+// the pid-based path is kept with the documented residual risk.
 // In practice children usually die with the coordinator itself (systemd
 // control-group kill when the unit fails; IPC channel closure for forked
-// Node children), so recovery normally finds them already dead — the
-// kill-and-confirm path covers any survivor.
+// Node children), so recovery normally finds them already dead.
 //
 // TEST_JOB_DELAY_MS is honoured ONLY outside the production profile
 // (NODE_ENV=production ignores it). It is never settable through HTTP params.
@@ -23,6 +26,7 @@ import {
   openDb, claimNextJob, setChildPid, markSucceeded, markFailed, runningJobs,
 } from './src/db.mjs';
 import { jobDir, readVerifiedManifest, readRunnerError } from './src/job-store.mjs';
+import { ensureChildDead, recoverRunning } from './src/recovery.mjs';
 import { log } from './src/log.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -43,35 +47,28 @@ const TEST_JOB_DELAY_MS = IS_PRODUCTION ? 0 : intEnv('TEST_JOB_DELAY_MS', 0, 0, 
 const db = openDb(DATA_DIR);
 const children = new Map(); // jobId -> { proc, timer, timedOut }
 let stopping = false;
+let recoveryComplete = false;
+let recoveryRetry = null;
 
-function pidAlive(pid) {
-  if (!Number.isInteger(pid) || pid <= 0) return false;
-  try { process.kill(pid, 0); return true; } catch (err) { return err.code === 'EPERM'; }
-}
-
-// Confirm an old child is really gone before its job may be called interrupted.
-// Assumption (documented): a single coordinator runs per host and recovery
-// happens right at startup, so PID reuse within this window is negligible.
-async function ensureChildDead(pid, jobId) {
-  if (!pidAlive(pid)) return;
-  log('worker_recovery_kill', { job: jobId, childPid: pid, signal: 'SIGTERM' });
-  try { process.kill(pid, 'SIGTERM'); } catch { /* already gone */ }
-  for (let i = 0; i < 50 && pidAlive(pid); i++) await delay(100);
-  if (pidAlive(pid)) {
-    try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ }
-    for (let i = 0; i < 30 && pidAlive(pid); i++) await delay(100);
-  }
-  if (pidAlive(pid)) log('worker_recovery_unconfirmed', { job: jobId, childPid: pid });
-}
-
+// Marks interrupted ONLY rows whose old child is confirmed dead. Returns true
+// when nothing is left unconfirmed; otherwise the queue must stay blocked.
 async function recover() {
   const rows = runningJobs(db);
-  for (const row of rows) {
-    await ensureChildDead(row.child_pid, row.id);
-    markFailed(db, row.id, 'interrupted', 'worker restarted; the previous run was interrupted');
-    log('worker_recovery', { job: row.id, childPid: row.child_pid ?? null, result: 'interrupted' });
+  const unconfirmed = await recoverRunning(
+    rows,
+    (pid, jobId) => ensureChildDead(pid, jobId, {
+      onSignal: (signal) => log('worker_recovery_kill', { job: jobId, childPid: pid, signal }),
+    }),
+    (row) => {
+      markFailed(db, row.id, 'interrupted', 'worker restarted; the previous run was interrupted');
+      log('worker_recovery', { job: row.id, childPid: row.child_pid ?? null, result: 'interrupted' });
+    },
+    (row) => log('worker_recovery_unconfirmed', { job: row.id, childPid: row.child_pid ?? null }),
+  );
+  if (rows.length > 0) {
+    log('worker_recovery_done', { recovered: rows.length - unconfirmed, unconfirmed });
   }
-  if (rows.length > 0) log('worker_recovery_done', { recovered: rows.length });
+  return unconfirmed === 0;
 }
 
 function finishFromManifest(jobId) {
@@ -153,7 +150,7 @@ function spawnChild(jobId) {
 }
 
 function tick() {
-  if (stopping) return;
+  if (stopping || !recoveryComplete) return;
   while (children.size < MAX_CONCURRENT_JOBS) {
     let jobId;
     try {
@@ -172,6 +169,7 @@ async function shutdown(signal) {
   stopping = true;
   log('worker_stopping', { signal, running: children.size });
   clearInterval(pollTimer);
+  if (recoveryRetry) clearInterval(recoveryRetry);
   for (const [jobId, entry] of children) {
     try { entry.proc.kill('SIGTERM'); } catch { /* gone */ }
   }
@@ -191,7 +189,20 @@ log('worker_started', {
   production: IS_PRODUCTION,
   dataDir: DATA_DIR,
 });
-await recover();
+recoveryComplete = await recover();
+if (!recoveryComplete) {
+  log('worker_recovery_blocked', { note: 'queue processing postponed until old children are confirmed dead' });
+  recoveryRetry = setInterval(async () => {
+    if (stopping) { clearInterval(recoveryRetry); return; }
+    if (await recover()) {
+      recoveryComplete = true;
+      clearInterval(recoveryRetry);
+      recoveryRetry = null;
+      log('worker_recovery_unblocked', {});
+      tick();
+    }
+  }, 5000);
+}
 const pollTimer = setInterval(tick, POLL_MS);
 tick();
 

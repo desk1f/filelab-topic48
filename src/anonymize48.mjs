@@ -4,8 +4,11 @@
 // returned, logged or written to any artifact. This is educational
 // pseudonymization, NOT full anonymization.
 //
-// Sorting rule (fixed by the assignment): original uid strings are ordered by
-// Unicode code points (not UTF-16 code units, not numeric value, not locale).
+// Sorting rule (documented technical assumption, NOT a literal requirement of
+// the assignment): original uid strings are ordered by Unicode code points
+// (not UTF-16 code units, not numeric value, not locale). The assignment
+// requires a deterministic, consistent uid -> alias mapping; the exact
+// comparator is our documented choice (see README and the "2" vs "10" test).
 // Aliases are u0001, u0002, ... in that order; the width grows past 9999.
 //
 // Documented behavior choices where the assignment is silent:
