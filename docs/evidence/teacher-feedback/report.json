@@ -1,0 +1,104 @@
+{
+  "startedAt": "2026-12-10T09:30:16.124Z",
+  "base": "http://127.0.0.1:8080",
+  "checks": [
+    {
+      "name": "T1a browser job succeeded",
+      "ok": true,
+      "detail": "succeeded"
+    },
+    {
+      "name": "T1b GET /api/jobs returns {jobs:[...]} with state",
+      "ok": true,
+      "detail": "{\"status\":200,\"hasJobsArray\":true,\"statesAreStrings\":true,\"containsOurJob\":true}"
+    },
+    {
+      "name": "T1c history restored after reload",
+      "ok": true
+    },
+    {
+      "name": "T1d all three results downloadable after reload (bytes match manifest)",
+      "ok": true,
+      "detail": "[{\"href\":\"/api/jobs/ff247bca-566a-4b00-991e-50a3e63ffd06/results/users-anon.csv\",\"status\":200,\"bytes\":40},{\"href\":\"/api/jobs/ff247bca-566a-4b00-991e-50a3e63ffd06/results/orders-anon.csv\",\"status\":200,\"bytes\":46},{\"href\":\"/api/jobs/ff247bca-566a-4b00-991e-50a3e63ffd06/results/report.json\",\"status\":200,\"bytes\":122}]"
+    },
+    {
+      "name": "T2 job succeeds after the page was closed right after accept",
+      "ok": true,
+      "detail": "9542bc08-45dd-4607-8a9b-bbe26cab5208 succeeded"
+    },
+    {
+      "name": "T3 11 MiB file rejected with readable limit text",
+      "ok": true,
+      "detail": "Отклонено: превышен лимит загрузки — не более 10 MiB на файл и 50 MiB суммарно (file_too_large: each file must be at most 10 MiB)."
+    },
+    {
+      "name": "T4 Nginx HTML 413 shown as readable limit text",
+      "ok": true,
+      "detail": "Отклонено: превышен лимит загрузки — не более 10 MiB на файл и 50 MiB суммарно (HTTP 413, ответ Nginx)."
+    },
+    {
+      "name": "T4b service healthy after oversized uploads",
+      "ok": true,
+      "detail": "{\"status\":\"ok\",\"version\":\"1.0.0\",\"topic\":\"48\",\"pid\":2126}"
+    },
+    {
+      "name": "T5a broken UTF-8 job failed with invalid_utf8",
+      "ok": true,
+      "detail": "failed invalid_utf8"
+    },
+    {
+      "name": "T5b failed job has no results",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "T5c error visible to the user, no result links",
+      "ok": true,
+      "detail": "Ошибка invalid_utf8: users.csv: input is not valid UTF-8"
+    },
+    {
+      "name": "T5d next correct job succeeded",
+      "ok": true,
+      "detail": "succeeded"
+    },
+    {
+      "name": "T6a params={\"unexpected\":...} -> 400 invalid_params",
+      "ok": true,
+      "detail": "{\"params\":\"{\\\"unexpected\\\":\\\"value\\\"}\",\"status\":400,\"code\":\"invalid_params\",\"id\":null}"
+    },
+    {
+      "name": "T6b params={\"date\":\"30.02.2026\"} -> 400 as UNKNOWN PARAM (no calendar logic in topic 48)",
+      "ok": true,
+      "detail": "{\"params\":\"{\\\"date\\\":\\\"30.02.2026\\\"}\",\"status\":400,\"code\":\"invalid_params\",\"id\":null}"
+    },
+    {
+      "name": "T6c params={} accepted",
+      "ok": true,
+      "detail": "{\"params\":\"{}\",\"status\":202,\"code\":null,\"id\":\"a7299904-bb88-449e-bb5d-7b0107bb2b4b\"}"
+    },
+    {
+      "name": "T6d empty-params job succeeded",
+      "ok": true,
+      "detail": "succeeded"
+    },
+    {
+      "name": "T7a upload staging cleaned on VM",
+      "ok": true,
+      "detail": "files=0 dirs=0"
+    },
+    {
+      "name": "T7b journal contains no input personal data",
+      "ok": true,
+      "detail": "matches=0"
+    }
+  ],
+  "jobs": {
+    "reloadDownload": "ff247bca-566a-4b00-991e-50a3e63ffd06",
+    "closePage": "9542bc08-45dd-4607-8a9b-bbe26cab5208",
+    "badUtf8": "8e743abd-c52a-4bdf-9a55-611fdca4cb97",
+    "afterBadUtf8": "d8dd5553-5c6f-4518-8980-057f2569ed4e",
+    "emptyParams": "a7299904-bb88-449e-bb5d-7b0107bb2b4b"
+  },
+  "finishedAt": "2026-12-10T09:30:21.020Z",
+  "outcome": "passed"
+}

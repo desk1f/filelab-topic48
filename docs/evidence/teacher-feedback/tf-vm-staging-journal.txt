@@ -1,0 +1,11 @@
+== staging files ==
+0
+== staging dirs ==
+0
+== journal for 8e743abd-c52a-4bdf-9a55-611fdca4cb97 ==
+Dec 10 09:30:17 filelab node[2126]: {"time":"2026-12-10T09:30:17.133Z","event":"job_accepted","pid":2126,"job":"8e743abd-c52a-4bdf-9a55-611fdca4cb97","files":2,"bytes":66}
+Dec 10 09:30:17 filelab node[2128]: {"time":"2026-12-10T09:30:17.260Z","event":"job_started","pid":2128,"job":"8e743abd-c52a-4bdf-9a55-611fdca4cb97","childPid":2185}
+Dec 10 09:30:17 filelab node[2185]: {"time":"2026-12-10T09:30:17.298Z","event":"job_runner_failed","pid":2185,"job":"8e743abd-c52a-4bdf-9a55-611fdca4cb97","code":"invalid_utf8"}
+Dec 10 09:30:17 filelab node[2128]: {"time":"2026-12-10T09:30:17.303Z","event":"job_failed","pid":2128,"job":"8e743abd-c52a-4bdf-9a55-611fdca4cb97","code":"invalid_utf8","exitCode":1,"signal":null}
+== personal-data scan (expect 0) ==
+0
