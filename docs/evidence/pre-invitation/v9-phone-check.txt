@@ -1,0 +1,59 @@
+## tailscale status (phone peer expected)
+VM_TAILSCALE_IP  filelab-48     TAILNET_ACCOUNT  linux  -                                                                                     
+PHONE_TAILSCALE_IP   iphone-13-pro  TAILNET_ACCOUNT  iOS    active; direct PHONE_PUBLIC_IP:6520; offline, last seen 2m ago, tx 2355700 rx 156244  
+2026-12-10T09:12:05Z
+## nginx access log tail
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:05 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:07 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:10 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:12 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:15 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:17 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:20 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:22 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:25 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:27 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:30 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:32 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:35 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:37 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:40 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:42 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:45 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:47 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:50 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:52 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:55 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:11:57 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:12:00 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:12:02 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:12:05 +0000] "GET /api/jobs HTTP/1.1" 200 40398 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+## api journal tail
+{"time":"2026-12-10T08:35:47.243Z","event":"job_started","pid":4740,"job":"c42bfa1b-ba53-4758-9e24-bd9e86496667","childPid":6749}
+{"time":"2026-12-10T08:35:47.280Z","event":"job_runner_done","pid":6749,"job":"c42bfa1b-ba53-4758-9e24-bd9e86496667","artifacts":3}
+{"time":"2026-12-10T08:35:47.285Z","event":"job_succeeded","pid":4740,"job":"c42bfa1b-ba53-4758-9e24-bd9e86496667","artifacts":3}
+Stopping filelab-api.service - FileLab HTTP API (course topic 48)...
+Stopping filelab-worker.service - FileLab queue worker coordinator (course topic 48)...
+{"time":"2026-12-10T08:46:13.765Z","event":"api_stopping","pid":3999,"signal":"SIGTERM"}
+{"time":"2026-12-10T08:46:13.771Z","event":"worker_stopping","pid":4740,"signal":"SIGTERM","running":0}
+filelab-api.service: Deactivated successfully.
+Stopped filelab-api.service - FileLab HTTP API (course topic 48).
+filelab-worker.service: Deactivated successfully.
+Stopped filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+filelab-worker.service: Consumed 4.273s CPU time, 33.6M memory peak, 0B memory swap peak.
+Started filelab-api.service - FileLab HTTP API (course topic 48).
+Started filelab-worker.service - FileLab queue worker coordinator (course topic 48).
+{"time":"2026-12-10T08:46:26.970Z","event":"worker_started","pid":588,"maxConcurrentJobs":1,"jobTimeoutMs":120000,"testDelayMs":0,"production":true,"dataDir":"/var/lib/filelab"}
+{"time":"2026-12-10T08:46:27.286Z","event":"api_started","pid":587,"host":"127.0.0.1","port":3000,"version":"1.0.0","topic":"48"}
+{"time":"2026-12-10T09:10:45.351Z","event":"job_accepted","pid":587,"job":"972d40b0-8800-4731-b0c4-f7b9ecdceb8e","files":2,"bytes":87}
+{"time":"2026-12-10T09:10:45.541Z","event":"job_started","pid":588,"job":"972d40b0-8800-4731-b0c4-f7b9ecdceb8e","childPid":1543}
+{"time":"2026-12-10T09:10:45.601Z","event":"job_runner_done","pid":1543,"job":"972d40b0-8800-4731-b0c4-f7b9ecdceb8e","artifacts":3}
+{"time":"2026-12-10T09:10:45.606Z","event":"job_succeeded","pid":588,"job":"972d40b0-8800-4731-b0c4-f7b9ecdceb8e","artifacts":3}
+## phone requests: POST and result downloads
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:08:45 +0000] "GET / HTTP/1.1" 200 1335 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:08:46 +0000] "GET /api/health HTTP/1.1" 200 56 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:10:29 +0000] "GET / HTTP/1.1" 200 1335 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:10:30 +0000] "GET /api/health HTTP/1.1" 200 56 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+PHONE_TAILSCALE_IP - - [10/Dec/2026:09:10:45 +0000] "POST /api/jobs HTTP/1.1" 202 101 "http://VM_TAILSCALE_IP/" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1"
+## phone job details
+{"id":"972d40b0-8800-4731-b0c4-f7b9ecdceb8e","state":"succeeded","createdAt":"2026-12-10T09:10:45.351Z","startedAt":"2026-12-10T09:10:45.538Z","finishedAt":"2026-12-10T09:10:45.606Z","error":null,"results":[{"name":"users-anon.csv","size":40,"url":"/api/jobs/972d40b0-8800-4731-b0c4-f7b9ecdceb8e/results/users-anon.csv"},{"name":"orders-anon.csv","size":46,"url":"/api/jobs/972d40b0-8800-4731-b0c4-f7b9ecdceb8e/results/orders-anon.csv"},{"name":"report.json","size":122,"url":"/api/jobs/972d40b0-8800-4731-b0c4-f7b9ecdceb8e/results/report.json","summary":{"users":2,"orders":3,"ordersPerUser":[2,1],"ordersPerUserPreserved":true}}],"inputCount":2,"inputBytes":87}
