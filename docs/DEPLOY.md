@@ -103,7 +103,9 @@ sudo bash ~/release/deploy/install.sh
 полноту дерева; создаёт пользователя `filelab`; раскладывает
 `/opt/filelab` (root:root, без записи для filelab), `/var/www/filelab`,
 `/var/lib/filelab` (filelab:filelab 0750), `/etc/filelab.env` (0600);
-`npm ci --omit=dev`; ставит units и nginx-сайт; `enable --now`; сверяет
+`npm ci --omit=dev`; ставит units и nginx-сайт; `enable --now`; жёстко проверяет
+`systemctl is-active --quiet` для filelab-api, filelab-worker и nginx (при
+неактивной службе установка завершается ошибкой); сверяет
 `/opt/filelab/VERSION` с `/api/health` и проверяет права от имени filelab.
 Демо-установщик `kit/demo/install-demo.sh` не используется.
 

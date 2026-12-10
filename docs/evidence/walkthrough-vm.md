@@ -38,6 +38,7 @@ params `{}`.
 исходных uid, ни email, ни содержимого файлов.
 
 Дополнительно: разбор прерванного задания (код `interrupted`) после аварии
-worker — в `docs/evidence/vm/v4-worker-crash.json` (повторный прогон этапа 7:
-running наблюдался, PID ребёнка 2155, после перезапуска координатора задание
-failed/interrupted, очередь продолжена).
+worker — в `docs/evidence/vm/v4-worker-crash.json` (running наблюдался, PID
+ребёнка указан в json; после перезапуска координатора задание
+failed/interrupted только после подтверждённой смерти ребёнка, очередь
+продолжена).

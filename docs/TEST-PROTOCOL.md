@@ -28,6 +28,7 @@ Ubuntu Server 24.04.5 LTS VM (VirtualBox 7.2.4), Node v24.22.2.
 | L15 | production игнорирует TEST_JOB_DELAY_MS | интеграционный | задержки нет | PASS | tests-local.txt |
 | L16 | UI: выбор файлов, отправка формой, ID, детали, сводка, ссылки, reload, поиск | 7c993cfd-33ba-424e-957f-140788535ea3 | 8/8 браузерных проверок | PASS (Edge headless + CDP) | docs/evidence/ui/ui-browser-check.json, ui-after-browser-flow.png |
 | L17 | path traversal сырыми HTTP-путями, выдача входов/служебных файлов | интеграционный | 404 | PASS | tests-local.txt |
+| L18 | восстановление: явный результат подтверждения смерти, неподтверждённая смерть, PID reuse, идентичность по cmdline | точечные тесты (фейки + безобидный sleeper-процесс) | interrupted только после подтверждения; чужой PID не получает сигналов; цикл финализирует только подтверждённые | PASS (10 тестов) | tests-local.txt, tests/recovery.test.mjs |
 
 Замеры времени (L9/L10): источник отметок — `createdAt/startedAt/finishedAt`
 из `GET /api/jobs/:id` (часы сервера, UTC ISO 8601). Ожидание в очереди =
@@ -44,7 +45,7 @@ finishedAt−createdAt. Полные таблицы и сэмплы состоя
 | V1 | check-http через nginx VM (127.0.0.1:8080) + смысловая сверка | transport passed + факты expected.json | PASS: transport_passed_semantic_review_required + 13/13 | docs/evidence/vm/report.json, semantic-verification.json |
 | V2 | перезапуск только API при running (задержка 3000) | данные и worker сохраняются | PASS: mid=running, затем succeeded | docs/evidence/vm/v2-api-restart.json |
 | V3 | остановка worker → очередь → старт | API принимает, queued видны, продолжить | PASS | docs/evidence/vm/v3-worker-stop.json |
-| V4 | авария worker (SIGKILL main) при наблюдавшемся running | failed/interrupted после подтверждения смерти ребёнка; очередь продолжается | PASS: interrupted, ребёнок 2155 мёртв (orphanAliveAfterCrash=false, прогон этапа 7), queued→succeeded; дети умирают вместе с координатором (control-group/IPC), восстановление подтверждает смерть | docs/evidence/vm/v4-worker-crash.json |
+| V4 | авария worker (SIGKILL main) при наблюдавшемся running | failed/interrupted после подтверждения смерти ребёнка; очередь продолжается | PASS: interrupted, ребёнок мёртв (orphanAliveAfterCrash=false; PID — в json), queued→succeeded; дети умирают вместе с координатором (control-group/IPC), восстановление подтверждает смерть с identity-проверкой PID | docs/evidence/vm/v4-worker-crash.json |
 | V5 | серии 4 заданий на VM, лимиты 1 и 2, задержка 2500 (тестовый профиль через /etc/filelab-test.env) | max running 1 и 2 | PASS: observedMaxRunning 1 и 2, все succeeded | docs/evidence/vm/v5-series-max1.json, v5-series-max2.json |
 | V6 | выход из SSH | сервисы работают | PASS: health ok после завершения SSH-сессий | журнал испытаний, curl 8080 |
 | V7 | reboot ОС | службы, сайт, SSH, история восстановлены | PASS: boot -1/0 в journalctl, units enabled, 33 задания в истории, health ok, SSH работает (ssh.socket enabled, ssh.service disabled-but-triggered) | вывод uptime/is-enabled/jobs после reboot |
@@ -56,6 +57,14 @@ finishedAt−createdAt. Полные таблицы и сэмплы состоя
 коде; файлы V5 содержат абсолютные отметки createdAt/startedAt/finishedAt,
 перекрытие независимо пересчитано координатором: 1 при лимите 1 и 2 при лимите 2.
 Повторный локальный прогон после правок W2/W3: 29/29 (tests-local.txt).
+
+После независимого обзора ChatGPT (2026-12-10, правки e69d6d2): полный локальный
+прогон 39/39 (включая 10 точечных тестов восстановления, L18); VM обновлена
+install.sh (INSTALL OK, жёсткий is-active gate); V1 перезапущен на обновлённой
+VM — transport_passed_semantic_review_required + 13/13; V2–V5 перезапущены —
+все PASS (в журнале worker_recovery_done {recovered:1, unconfirmed:0});
+audit-linux.sh под root — OK; sha256 12 установленных файлов совпали с Git;
+чистая npm ci на Node v24.22.2 — OK (75 пакетов).
 
 Разборы заданий с журналами на VM: `docs/evidence/walkthrough-vm.md`
 (успешное bc9bc653…, неуспешное 4bf0777a…); локальные разборы:

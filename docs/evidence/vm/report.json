@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-09T22:55:25.712Z",
+  "startedAt": "2026-12-10T07:41:22.422Z",
   "origin": "http://127.0.0.1:8080",
   "case": "48",
   "checks": [
@@ -49,41 +49,41 @@
     "status": "ok",
     "version": "1.0.0",
     "topic": "48",
-    "pid": 2407
+    "pid": 3999
   },
-  "jobId": "0ec02094-9579-4916-b12f-ca4157bcf1f0",
+  "jobId": "92d77f88-6696-4972-9a94-1ec6a973e826",
   "observedStates": [
     {
-      "time": "2026-12-09T22:55:25.755Z",
+      "time": "2026-12-10T07:41:22.457Z",
       "state": "queued"
     },
     {
-      "time": "2026-12-09T22:55:26.760Z",
+      "time": "2026-12-10T07:41:23.462Z",
       "state": "succeeded"
     }
   ],
   "job": {
-    "id": "0ec02094-9579-4916-b12f-ca4157bcf1f0",
+    "id": "92d77f88-6696-4972-9a94-1ec6a973e826",
     "state": "succeeded",
-    "createdAt": "2026-12-09T22:55:25.280Z",
-    "startedAt": "2026-12-09T22:55:25.513Z",
-    "finishedAt": "2026-12-09T22:55:25.558Z",
+    "createdAt": "2026-12-10T07:41:21.167Z",
+    "startedAt": "2026-12-10T07:41:21.365Z",
+    "finishedAt": "2026-12-10T07:41:21.407Z",
     "error": null,
     "results": [
       {
         "name": "users-anon.csv",
         "size": 40,
-        "url": "/api/jobs/0ec02094-9579-4916-b12f-ca4157bcf1f0/results/users-anon.csv"
+        "url": "/api/jobs/92d77f88-6696-4972-9a94-1ec6a973e826/results/users-anon.csv"
       },
       {
         "name": "orders-anon.csv",
         "size": 46,
-        "url": "/api/jobs/0ec02094-9579-4916-b12f-ca4157bcf1f0/results/orders-anon.csv"
+        "url": "/api/jobs/92d77f88-6696-4972-9a94-1ec6a973e826/results/orders-anon.csv"
       },
       {
         "name": "report.json",
         "size": 122,
-        "url": "/api/jobs/0ec02094-9579-4916-b12f-ca4157bcf1f0/results/report.json",
+        "url": "/api/jobs/92d77f88-6696-4972-9a94-1ec6a973e826/results/report.json",
         "summary": {
           "users": 2,
           "orders": 3,
@@ -99,5 +99,5 @@
     "inputBytes": 87
   },
   "note": "Downloaded files are untrusted data. Compare their contents with expected.json. This report does not check Linux setup, recovery or algorithm correctness.",
-  "finishedAt": "2026-12-09T22:55:26.782Z"
+  "finishedAt": "2026-12-10T07:41:23.480Z"
 }

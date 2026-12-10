@@ -1,9 +1,9 @@
 {
-  "running": "7f4aba31-b6ab-4c9a-a24b-911674db21a9",
+  "running": "6340df65-b20e-484c-aec6-55a0578ed5ea",
   "queued": {
-    "id": "1e4337be-428c-4d5c-8549-cd5051c9ea6b",
+    "id": "0279e5e5-062e-4f32-89cd-be3430dd0e1d",
     "state": "queued",
-    "createdAt": "2026-12-09T23:29:15.677Z",
+    "createdAt": "2026-12-10T07:33:14.074Z",
     "startedAt": null,
     "finishedAt": null,
     "error": null,
@@ -11,14 +11,14 @@
     "inputCount": 2,
     "inputBytes": 87
   },
-  "orphanPid": 2155,
+  "orphanPid": 4163,
   "orphanAliveAfterCrash": false,
   "interrupted": {
-    "id": "7f4aba31-b6ab-4c9a-a24b-911674db21a9",
+    "id": "6340df65-b20e-484c-aec6-55a0578ed5ea",
     "state": "failed",
-    "createdAt": "2026-12-09T23:29:15.671Z",
-    "startedAt": "2026-12-09T23:29:15.703Z",
-    "finishedAt": "2026-12-09T23:29:17.974Z",
+    "createdAt": "2026-12-10T07:33:14.064Z",
+    "startedAt": "2026-12-10T07:33:14.097Z",
+    "finishedAt": "2026-12-10T07:33:16.479Z",
     "error": {
       "code": "interrupted",
       "message": "worker restarted; the previous run was interrupted"
@@ -28,27 +28,27 @@
     "inputBytes": 87
   },
   "resumed": {
-    "id": "1e4337be-428c-4d5c-8549-cd5051c9ea6b",
+    "id": "0279e5e5-062e-4f32-89cd-be3430dd0e1d",
     "state": "succeeded",
-    "createdAt": "2026-12-09T23:29:15.677Z",
-    "startedAt": "2026-12-09T23:29:17.974Z",
-    "finishedAt": "2026-12-09T23:29:23.026Z",
+    "createdAt": "2026-12-10T07:33:14.074Z",
+    "startedAt": "2026-12-10T07:33:16.480Z",
+    "finishedAt": "2026-12-10T07:33:21.536Z",
     "error": null,
     "results": [
       {
         "name": "users-anon.csv",
         "size": 40,
-        "url": "/api/jobs/1e4337be-428c-4d5c-8549-cd5051c9ea6b/results/users-anon.csv"
+        "url": "/api/jobs/0279e5e5-062e-4f32-89cd-be3430dd0e1d/results/users-anon.csv"
       },
       {
         "name": "orders-anon.csv",
         "size": 46,
-        "url": "/api/jobs/1e4337be-428c-4d5c-8549-cd5051c9ea6b/results/orders-anon.csv"
+        "url": "/api/jobs/0279e5e5-062e-4f32-89cd-be3430dd0e1d/results/orders-anon.csv"
       },
       {
         "name": "report.json",
         "size": 122,
-        "url": "/api/jobs/1e4337be-428c-4d5c-8549-cd5051c9ea6b/results/report.json",
+        "url": "/api/jobs/0279e5e5-062e-4f32-89cd-be3430dd0e1d/results/report.json",
         "summary": {
           "users": 2,
           "orders": 3,
